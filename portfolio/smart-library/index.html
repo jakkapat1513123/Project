@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Library System · IoT Hackathon | Jakkapat Srimek</title>
+<style>*{box-sizing:border-box}body{max-width:48rem;margin:4rem auto;padding:0 1rem;font:1rem/1.6 system-ui;color:#18312c}select,input,button{font:inherit;padding:.5rem;max-width:100%}label{display:block;margin:1rem 0}button{background:#164f42;color:white;border:0;padding:.6rem 1rem}output{display:block;margin:1rem 0;font-weight:bold}</style>
+<h1>Smart Library System · IoT Hackathon</h1><p>Reconstructed portfolio demo · Jakkapat Srimek</p><p id="description"></p><form id="form"></form><output aria-live="polite" id="result"></output>
+<script>
+const loans = new Set();
+const project = {name:'Smart Library System',description:'Simulate checking out and returning a library item.',fields:[['Item',['Book A','Book B']],['Action',['Check out','Return']]],action:'Update item',run:([item,action])=>{if(action==='Return')return loans.delete(item)?item+' returned':item+' is already available';if(loans.has(item))return item+' is already on loan';loans.add(item);return item+' checked out'}};
+const form=document.querySelector('#form'),result=document.querySelector('#result');
+function render(){const p=project;document.querySelector('#description').textContent=p.description;form.replaceChildren();result.textContent='';
+ for(const [caption,kind] of p.fields){const label=document.createElement('label');label.append(caption+' ');const field=document.createElement(Array.isArray(kind)?'select':'input');if(Array.isArray(kind)){kind.forEach(v=>field.add(new Option(v,v)))}else{field.type='number';field.required=true;field.min=kind==='signal'?'0':'1';field.max=kind==='signal'?'1023':'999';field.value=kind==='signal'?(caption==='Alert threshold'?'500':'200'):'1'}label.append(field);form.append(label)}
+ const button=document.createElement('button');button.textContent=p.action;form.append(button)}
+form.onsubmit=event=>{event.preventDefault();const values=Array.from(form.querySelectorAll('input,select'),f=>f.value);result.textContent=project.run(values)};render();
+</script></html>
