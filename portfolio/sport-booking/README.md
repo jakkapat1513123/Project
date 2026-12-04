@@ -1,9 +1,26 @@
 # Sport Booking
 
-Developed a Java application for choosing a sport, selecting a time slot and reserving a facility.
+Reserve a court, track fees and manage cancellations.
 
-## Reconstructed demonstration
+## Project context
 
-Try reserving the same facility and time twice.
+The original sports booking application was developed in Java. This browser reconstruction focuses on availability, fees and reservation state.
 
-Download [index.html](./index.html) and open it in a browser. This standalone example uses sample data and keeps any changes in memory until the page reloads.
+## Run locally
+
+Download **index.html** and open it in a modern browser, or run `python -m http.server 8000` in this folder and open http://localhost:8000. The page has no package dependencies. Changes are stored in this browser’s local storage. Use the same browser and address to resume.
+
+## Workflow
+
+1. Badminton costs 100 THB/h, football 300 and basketball 150. These are sample rates.
+2. Book 1–3 hours between 09:00 and 18:00. Overlapping reservations on the same court are blocked.
+3. Confirm payment to mark a reservation paid, or cancel an unpaid booking to release its slot. Payment changes are simulated.
+
+## Try these checks
+
+- Reserve a court for two hours; an overlapping booking should fail.
+- Cancel an unpaid reservation and book the released slot.
+
+## Implementation
+
+The domain function validates actions against a copy of the current records. The interface saves the new state only after validation succeeds. Search matches the values stored in each record. The browser register supports individual demonstrations, with no shared server or authentication.

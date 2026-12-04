@@ -1,12 +1,106 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sakura QC | Jakkapat Srimek</title>
-<style>*{box-sizing:border-box}body{max-width:48rem;margin:4rem auto;padding:0 1rem;font:1rem/1.6 system-ui;color:#18312c}select,input,button{font:inherit;padding:.5rem;max-width:100%}label{display:block;margin:1rem 0}button{background:#164f42;color:white;border:0;padding:.6rem 1rem}output{display:block;margin:1rem 0;font-weight:bold}</style>
-<h1>Sakura QC</h1><p>Reconstructed portfolio demo · Jakkapat Srimek</p><p id="description"></p><form id="form"></form><output aria-live="polite" id="result"></output>
-<script>
-const project = {name:'Sakura QC',description:'Review a simulated detection on a side-mirror bracket. This demo uses no AI model.',fields:[['Sample detection',['Burr','Scratch']],['Inspector decision',['Reject','Pass','Reinspect']]],action:'Record review',run:([defect,decision])=>'Review recorded: '+defect+' · '+decision};
-const form=document.querySelector('#form'),result=document.querySelector('#result');
-function render(){const p=project;document.querySelector('#description').textContent=p.description;form.replaceChildren();result.textContent='';
- for(const [caption,kind] of p.fields){const label=document.createElement('label');label.append(caption+' ');const field=document.createElement(Array.isArray(kind)?'select':'input');if(Array.isArray(kind)){kind.forEach(v=>field.add(new Option(v,v)))}else{field.type='number';field.required=true;field.min=kind==='signal'?'0':'1';field.max=kind==='signal'?'1023':'999';field.value=kind==='signal'?(caption==='Alert threshold'?'500':'200'):'1'}label.append(field);form.append(label)}
- const button=document.createElement('button');button.textContent=p.action;form.append(button)}
-form.onsubmit=event=>{event.preventDefault();const values=Array.from(form.querySelectorAll('input,select'),f=>f.value);result.textContent=project.run(values)};render();
-</script></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sakura QC | Jakkapat Srimek</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui;color:#152927;background:#f4f6f5}header{background:#243b56;color:white;padding:2.5rem max(5vw,1rem)}header h1{font-size:clamp(2rem,5vw,3rem);margin:0}main{max-width:1160px;margin:auto;padding:1rem}section,details{background:white;margin:1rem 0;padding:1.3rem;border:1px solid #cbd5d2;border-radius:8px}h2{margin:0 0 .7rem}#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}label{display:grid;gap:.3rem;font-weight:600}input,select,button{font:inherit;padding:.55rem;border:1px solid #aab8b4;border-radius:4px;min-width:0}button{cursor:pointer;color:white;background:#224942}#actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}output{font-weight:650}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem;border-bottom:1px solid #dbe4e0}th{text-transform:capitalize}summary{cursor:pointer;font-weight:600}</style></head><body><header><small>Jakkapat Srimek · Reconstructed portfolio demo</small><h1>Sakura QC</h1><p>Review simulated defect cases and trace an inspection to a production line.</p></header><main><details open><summary>How to use this demo</summary><ol><li>The original project used YOLO and Sakura AI on side-mirror brackets. This reconstruction uses labelled fixtures; it does not call a model.</li><li>Select a case and record evidence for Pass, Reject or Reinspect. A reinspection can be reviewed again.</li><li>For a rejected part, record the corrective action against its lot, line and machine. Filter the register by line or lot to trace related cases.</li></ol></details><section><h2>Workspace</h2><div id="fields"></div><div id="actions"></div><output aria-live="polite" id="message"></output></section><section><h2>Records</h2><label>Search records<input id="filter" type="search"></label><p id="count"></p><div class="scroll"><table><thead><tr id="headers"></tr></thead><tbody id="body"></tbody></table></div></section><p>Sample data stays in this browser. Use fictional names for demonstrations.</p></main><script>
+const config={
+  "slug": "sakura-qc",
+  "title": "Sakura QC",
+  "summary": "Review simulated defect cases and trace an inspection to a production line.",
+  "seed": [
+    {
+      "id": "QC-101",
+      "line": "Line 3",
+      "machine": "CNC-03",
+      "lot": "DEMO-A",
+      "finding": "Burr",
+      "confidence": "0.86",
+      "status": "Pending"
+    },
+    {
+      "id": "QC-102",
+      "line": "Line 1",
+      "machine": "CNC-01",
+      "lot": "DEMO-B",
+      "finding": "Scratch",
+      "confidence": "0.64",
+      "status": "Pending"
+    }
+  ],
+  "fields": [
+    [
+      "lot",
+      "Lot identifier",
+      "text"
+    ],
+    [
+      "line",
+      "Production line",
+      [
+        "Line 1",
+        "Line 2",
+        "Line 3"
+      ]
+    ],
+    [
+      "machine",
+      "Machine identifier",
+      "text"
+    ],
+    [
+      "finding",
+      "Sample finding",
+      [
+        "Burr",
+        "Scratch",
+        "No visible defect"
+      ]
+    ],
+    [
+      "ref",
+      "Inspection case",
+      "records"
+    ],
+    [
+      "decision",
+      "Inspector decision",
+      [
+        "Pass",
+        "Reject",
+        "Reinspect"
+      ]
+    ],
+    [
+      "note",
+      "Inspection evidence or corrective action",
+      "text"
+    ]
+  ],
+  "actions": {
+    "new": "Add sample inspection",
+    "review": "Record expert decision",
+    "resolve": "Close corrective action"
+  },
+  "columns": [
+    "id",
+    "lot",
+    "line",
+    "machine",
+    "finding",
+    "confidence",
+    "status",
+    "note",
+    "action"
+  ],
+  "guide": [
+    "The original project used YOLO and Sakura AI on side-mirror brackets. This reconstruction uses labelled fixtures; it does not call a model.",
+    "Select a case and record evidence for Pass, Reject or Reinspect. A reinspection can be reviewed again.",
+    "For a rejected part, record the corrective action against its lot, line and machine. Filter the register by line or lot to trace related cases."
+  ],
+  "tests": [
+    "Reject QC-101 with an evidence note, then record a corrective action.",
+    "A final pass cannot be changed with a second review."
+  ]
+};
+const operate=function(s,v,a,c){if(a==="new"){c.need(v.lot,"Enter the production lot.");c.need(v.machine,"Enter the machine ID.");s.push({id:c.id("QC"),lot:v.lot,line:v.line,machine:v.machine,finding:v.finding,confidence:"—",status:"Pending"});return "Case queued for expert review."}let x=c.record(s,v.ref);c.need(v.note,"Describe your evidence or corrective action.");if(a==="review"){c.check(["Pending","Reinspect"].includes(x.status),"This review is already final.");x.status=v.decision;x.note=v.note}else{c.check(x.status==="Reject"&&!x.action,"Select a rejected case with an open corrective action.");x.action=v.note}return "Inspection record updated."};
+function context(){let d=new Date();return {today:[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),now:d.toISOString(),id:p=>p+'-'+crypto.randomUUID().slice(0,8),need(v,m){this.check(String(v||'').trim(),m)},check(b,m){if(!b)throw Error(m)},int(v,min,max){let n=Number(v);this.check(String(v).trim()!==''&&Number.isInteger(n)&&n>=min&&n<=max,'Enter a whole number from '+min+' to '+max+'.');return n},date(v){this.check(/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+'T12:00:00Z')),'Choose a valid date.')},record(s,id){let x=s.find(x=>x.id===id);this.check(x,'Choose a record first.');return x}}}
+(function browser(){const $=id=>document.getElementById(id),el=(tag,str)=>{let x=document.createElement(tag);if(str!==undefined)x.textContent=str;return x},key='portfolio-v2-'+config.slug;let records=structuredClone(config.seed);try{let saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved))records=saved}catch{}let controls={};for(let [id,label,kind,initial] of config.fields){let l=el('label',label),x=el(Array.isArray(kind)||kind==='records'?'select':'input');if(Array.isArray(kind))kind.forEach(v=>x.add(new Option(v,v)));else if(kind!=='records'){x.type=kind;x.value=kind==='date'?context().today:initial??'';if(kind==='text')x.maxLength=180}controls[id]=x;l.append(x);$('fields').append(l)}function paint(){let selected=controls.ref.value;controls.ref.replaceChildren(new Option('Choose a record',''));records.forEach(x=>controls.ref.add(new Option(x.id+' · '+(x.title||x.item||x.subject||x.court||x.finding||x.state||''),x.id)));controls.ref.value=selected;let q=$('filter').value.toLowerCase();let matching=records.filter(x=>Object.values(x).join(' ').toLowerCase().includes(q));$('count').textContent=matching.length+' of '+records.length+' records';$('body').replaceChildren();for(let row of matching.slice().reverse()){let tr=el('tr');for(let col of config.columns)tr.append(el('td',row[col]??'—'));$('body').append(tr)}if(!matching.length){let td=el('td',records.length?'No matching records.':'No records yet. Use an action above to begin.');td.colSpan=config.columns.length;let tr=el('tr');tr.append(td);$('body').append(tr)}}for(let [a,label] of Object.entries(config.actions)){let b=el('button',label);b.onclick=()=>{try{let next=structuredClone(records),values=Object.fromEntries(Object.entries(controls).map(([k,x])=>[k,x.value.trim()])),msg=operate(next,values,a,context());localStorage.setItem(key,JSON.stringify(next));records=next;paint();$('message').textContent=msg}catch(e){$('message').textContent=e.message}};$('actions').append(b)}for(let col of config.columns)$('headers').append(el('th',col==='fee'||col==='total'?col+' (THB)':col));$('filter').oninput=paint;paint()})();
+</script></body></html>

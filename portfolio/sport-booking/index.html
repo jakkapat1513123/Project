@@ -1,13 +1,83 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sport Booking | Jakkapat Srimek</title>
-<style>*{box-sizing:border-box}body{max-width:48rem;margin:4rem auto;padding:0 1rem;font:1rem/1.6 system-ui;color:#18312c}select,input,button{font:inherit;padding:.5rem;max-width:100%}label{display:block;margin:1rem 0}button{background:#164f42;color:white;border:0;padding:.6rem 1rem}output{display:block;margin:1rem 0;font-weight:bold}</style>
-<h1>Sport Booking</h1><p>Reconstructed portfolio demo · Jakkapat Srimek</p><p id="description"></p><form id="form"></form><output aria-live="polite" id="result"></output>
-<script>
-const bookings = new Set();
-const project = {name:'Sport Booking', description:'Try reserving the same facility and time twice.', fields:[['Sport',['Football','Basketball','Badminton']],['Time',['09:00','10:00','11:00']]], action:'Reserve slot', run:([sport,time])=>{const slot=sport+' at '+time;if(bookings.has(slot))return 'Already reserved: '+slot;bookings.add(slot);return 'Reserved: '+slot}};
-const form=document.querySelector('#form'),result=document.querySelector('#result');
-function render(){const p=project;document.querySelector('#description').textContent=p.description;form.replaceChildren();result.textContent='';
- for(const [caption,kind] of p.fields){const label=document.createElement('label');label.append(caption+' ');const field=document.createElement(Array.isArray(kind)?'select':'input');if(Array.isArray(kind)){kind.forEach(v=>field.add(new Option(v,v)))}else{field.type='number';field.required=true;field.min=kind==='signal'?'0':'1';field.max=kind==='signal'?'1023':'999';field.value=kind==='signal'?(caption==='Alert threshold'?'500':'200'):'1'}label.append(field);form.append(label)}
- const button=document.createElement('button');button.textContent=p.action;form.append(button)}
-form.onsubmit=event=>{event.preventDefault();const values=Array.from(form.querySelectorAll('input,select'),f=>f.value);result.textContent=project.run(values)};render();
-</script></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sport Booking | Jakkapat Srimek</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui;color:#152927;background:#f4f6f5}header{background:#184c49;color:white;padding:2.5rem max(5vw,1rem)}header h1{font-size:clamp(2rem,5vw,3rem);margin:0}main{max-width:1160px;margin:auto;padding:1rem}section,details{background:white;margin:1rem 0;padding:1.3rem;border:1px solid #cbd5d2;border-radius:8px}h2{margin:0 0 .7rem}#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}label{display:grid;gap:.3rem;font-weight:600}input,select,button{font:inherit;padding:.55rem;border:1px solid #aab8b4;border-radius:4px;min-width:0}button{cursor:pointer;color:white;background:#224942}#actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}output{font-weight:650}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem;border-bottom:1px solid #dbe4e0}th{text-transform:capitalize}summary{cursor:pointer;font-weight:600}</style></head><body><header><small>Jakkapat Srimek · Reconstructed portfolio demo</small><h1>Sport Booking</h1><p>Reserve a court, track fees and manage cancellations.</p></header><main><details open><summary>How to use this demo</summary><ol><li>Badminton costs 100 THB/h, football 300 and basketball 150. These are sample rates.</li><li>Book 1–3 hours between 09:00 and 18:00. Overlapping reservations on the same court are blocked.</li><li>Confirm payment to mark a reservation paid, or cancel an unpaid booking to release its slot. Payment changes are simulated.</li></ol></details><section><h2>Workspace</h2><div id="fields"></div><div id="actions"></div><output aria-live="polite" id="message"></output></section><section><h2>Records</h2><label>Search records<input id="filter" type="search"></label><p id="count"></p><div class="scroll"><table><thead><tr id="headers"></tr></thead><tbody id="body"></tbody></table></div></section><p>Sample data stays in this browser. Use fictional names for demonstrations.</p></main><script>
+const config={
+  "slug": "sport-booking",
+  "title": "Sport Booking",
+  "summary": "Reserve a court, track fees and manage cancellations.",
+  "seed": [],
+  "fields": [
+    [
+      "court",
+      "Court",
+      [
+        "Badminton A",
+        "Football A",
+        "Basketball A"
+      ]
+    ],
+    [
+      "date",
+      "Booking date",
+      "date"
+    ],
+    [
+      "hour",
+      "Start time",
+      [
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00"
+      ]
+    ],
+    [
+      "hours",
+      "Duration (hours)",
+      "number",
+      1
+    ],
+    [
+      "player",
+      "Player / team",
+      "text"
+    ],
+    [
+      "ref",
+      "Reservation",
+      "records"
+    ]
+  ],
+  "actions": {
+    "reserve": "Reserve court",
+    "pay": "Confirm payment",
+    "cancel": "Cancel reservation"
+  },
+  "columns": [
+    "id",
+    "court",
+    "date",
+    "slot",
+    "player",
+    "fee",
+    "status"
+  ],
+  "guide": [
+    "Badminton costs 100 THB/h, football 300 and basketball 150. These are sample rates.",
+    "Book 1–3 hours between 09:00 and 18:00. Overlapping reservations on the same court are blocked.",
+    "Confirm payment to mark a reservation paid, or cancel an unpaid booking to release its slot. Payment changes are simulated."
+  ],
+  "tests": [
+    "Reserve a court for two hours; an overlapping booking should fail.",
+    "Cancel an unpaid reservation and book the released slot."
+  ]
+};
+const operate=function(s,v,a,c){if(a==="reserve"){c.need(v.player,"Enter a player or team.");c.date(v.date);c.check(v.date>=c.today,"Choose today or a later date.");let start=Number(v.hour.slice(0,2)),n=c.int(v.hours,1,3);c.check(start+n<=18,"Court closes at 18:00.");c.check(!s.some(x=>x.court===v.court&&x.date===v.date&&x.status!=="Cancelled"&&start<x.end&&start+n>x.start),"This court is already reserved for part of that time.");let rate={"Badminton A":100,"Football A":300,"Basketball A":150}[v.court];s.push({id:c.id("BK"),court:v.court,date:v.date,start,end:start+n,slot:v.hour+"–"+(start+n)+":00",player:v.player,fee:rate*n,status:"Reserved"});return "Reserved · "+rate*n+" THB due."}let x=c.record(s,v.ref);if(a==="pay"){c.check(x.status==="Reserved","Only unpaid reservations can be paid.");x.status="Paid"}else{c.check(x.status==="Reserved","Only unpaid reservations can be cancelled in this demo.");x.status="Cancelled"}return x.id+" · "+x.status};
+function context(){let d=new Date();return {today:[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),now:d.toISOString(),id:p=>p+'-'+crypto.randomUUID().slice(0,8),need(v,m){this.check(String(v||'').trim(),m)},check(b,m){if(!b)throw Error(m)},int(v,min,max){let n=Number(v);this.check(String(v).trim()!==''&&Number.isInteger(n)&&n>=min&&n<=max,'Enter a whole number from '+min+' to '+max+'.');return n},date(v){this.check(/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+'T12:00:00Z')),'Choose a valid date.')},record(s,id){let x=s.find(x=>x.id===id);this.check(x,'Choose a record first.');return x}}}
+(function browser(){const $=id=>document.getElementById(id),el=(tag,str)=>{let x=document.createElement(tag);if(str!==undefined)x.textContent=str;return x},key='portfolio-v2-'+config.slug;let records=structuredClone(config.seed);try{let saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved))records=saved}catch{}let controls={};for(let [id,label,kind,initial] of config.fields){let l=el('label',label),x=el(Array.isArray(kind)||kind==='records'?'select':'input');if(Array.isArray(kind))kind.forEach(v=>x.add(new Option(v,v)));else if(kind!=='records'){x.type=kind;x.value=kind==='date'?context().today:initial??'';if(kind==='text')x.maxLength=180}controls[id]=x;l.append(x);$('fields').append(l)}function paint(){let selected=controls.ref.value;controls.ref.replaceChildren(new Option('Choose a record',''));records.forEach(x=>controls.ref.add(new Option(x.id+' · '+(x.title||x.item||x.subject||x.court||x.finding||x.state||''),x.id)));controls.ref.value=selected;let q=$('filter').value.toLowerCase();let matching=records.filter(x=>Object.values(x).join(' ').toLowerCase().includes(q));$('count').textContent=matching.length+' of '+records.length+' records';$('body').replaceChildren();for(let row of matching.slice().reverse()){let tr=el('tr');for(let col of config.columns)tr.append(el('td',row[col]??'—'));$('body').append(tr)}if(!matching.length){let td=el('td',records.length?'No matching records.':'No records yet. Use an action above to begin.');td.colSpan=config.columns.length;let tr=el('tr');tr.append(td);$('body').append(tr)}}for(let [a,label] of Object.entries(config.actions)){let b=el('button',label);b.onclick=()=>{try{let next=structuredClone(records),values=Object.fromEntries(Object.entries(controls).map(([k,x])=>[k,x.value.trim()])),msg=operate(next,values,a,context());localStorage.setItem(key,JSON.stringify(next));records=next;paint();$('message').textContent=msg}catch(e){$('message').textContent=e.message}};$('actions').append(b)}for(let col of config.columns)$('headers').append(el('th',col==='fee'||col==='total'?col+' (THB)':col));$('filter').oninput=paint;paint()})();
+</script></body></html>
