@@ -1,11 +1,59 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sakura QC | Inspection review</title>
-<style>
-:root{color-scheme:light;--ink:#152c28;--mut:#516964;--line:#dce7e1;--green:#064e3b;--mist:#f0f5f1}*{box-sizing:border-box}body{margin:0;background:var(--mist);font:15px system-ui;color:var(--ink)}header{background:#102c26;color:white;padding:20px max(5vw,16px);display:flex;justify-content:space-between;gap:16px;align-items:center}header a{color:#b9f1d8}.wordmark{font-size:20px;font-weight:750}small,.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:750}.eyebrow{color:#247357}main{max-width:1340px;margin:auto;padding:32px max(3vw,16px)}h1{font-size:clamp(32px,5vw,57px);margin:6px 0;letter-spacing:-.055em}p{line-height:1.6;color:var(--mut)}.intro{max-width:720px}.metrics{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.metrics span{border:1px solid var(--line);background:white;padding:9px 12px;border-radius:6px}.grid{display:grid;grid-template-columns:minmax(200px,.9fr) minmax(300px,1.7fr) minmax(200px,.85fr);gap:15px;align-items:start}.panel{background:white;border:1px solid var(--line);padding:16px;border-radius:11px;min-width:0}h2{font-size:19px;margin:0 0 14px}.queue button{display:block;text-align:left;width:100%;background:white;border:1px solid var(--line);border-radius:7px;padding:11px;margin:7px 0;color:var(--ink)}.queue button[aria-pressed=true]{background:#e2f4eb;border-color:#217458}.queue b,.queue span{display:block}.queue span{margin-top:4px;color:var(--mut)}button,select{font:inherit;cursor:pointer}.flag{display:inline-block;border-radius:100px;background:#ffefda;color:#773b02;padding:5px 9px;font-weight:700;font-size:12px}.preview{margin:12px 0;background:#172e29;border-radius:8px;overflow:hidden}.preview svg{display:block;width:100%;height:auto}.detail{display:grid;gap:10px;margin:0}.detail div{border-bottom:1px solid var(--line);padding:0 0 10px}.detail dt{color:var(--mut);font-size:13px}.detail dd{font-weight:700;margin:3px 0 0}.action{padding:9px 12px;border:1px solid var(--green);border-radius:6px;color:white;background:var(--green);margin:4px 4px 4px 0}.action.secondary{background:white;color:var(--green)}.out{min-height:3em;font-size:14px;margin-bottom:0}small{color:var(--mut)}.shift{font:12px ui-monospace,monospace;color:#b9f1d8;letter-spacing:.07em;display:flex;align-items:center;gap:9px}.shift:before{content:'';width:7px;height:7px;border-radius:50%;background:#84e1b4;box-shadow:0 0 13px #81e1b4}.shell-status{display:grid;grid-template-columns:repeat(4,1fr);background:#173a31;color:#eefff7;border:1px solid #2d574a;border-radius:7px;margin:25px 0 15px;overflow:hidden}.shell-status div{padding:12px 16px;border-right:1px solid #456359}.shell-status small{display:block;color:#9fcbba;margin-bottom:5px}.shell-status strong{font:650 16px ui-monospace,monospace}.panel{box-shadow:0 5px 13px #112f2210}.trace{border-top:3px solid #1b6b53}.queue{border-top:3px solid #1b6b53}.queue-list button b{font-family:ui-monospace,monospace}.qc-marks{font:12px ui-monospace,monospace;display:flex;justify-content:space-between;color:#c4e4d8;background:#112820;padding:9px 11px;gap:12px}.qc-marks span:first-child{color:#ffe3b0}.trace dd{font-family:ui-monospace,monospace}.banner{font-size:11px;letter-spacing:.08em;background:#295541;padding:5px 8px;border-radius:3px;color:white}.title{display:flex;align-items:center;justify-content:space-between;gap:8px}footer{margin-top:22px;color:var(--mut);font-size:13px}@media(max-width:999px){.grid{grid-template-columns:1fr 2fr}.trace{grid-column:1/-1}}@media(max-width:630px){.grid{grid-template-columns:1fr}.trace{grid-column:auto}.queue-list{display:grid;grid-template-columns:1fr 1fr;gap:5px}.queue button{margin:0}.title{align-items:start}header{flex-wrap:wrap}.shell-status{grid-template-columns:1fr 1fr}.shell-status div{border-bottom:1px solid #456359}.shift{display:none}}
-</style>
-<header><span class="wordmark">✿ Sakura QC</span><span class="shift">STATION 03 / REVIEW CONSOLE</span><span class="banner">SAMPLE WORKSPACE</span><a href="../project-demos.html">Portfolio ↗</a></header>
-<main><div class="eyebrow">Quality operations / Side-mirror bracket</div><h1>Inspection review</h1><p class="intro">Review a simulated detector flag, inspect annotated evidence, and record a human disposition. The detector indicates where to look; it does not decide whether a part passes.</p><div class="shell-status" aria-label="Station overview"><div><small>Awaiting review</small><strong id="pending">3</strong></div><div><small>Decisions recorded</small><strong id="reviewed">0</strong></div><div><small>Part family</small><strong>BRACKET A</strong></div><div><small>Decision gate</small><strong>HUMAN QC</strong></div></div>
-<div class="grid"><section class="panel queue"><h2>Review queue</h2><div id="queue" class="queue-list"></div></section><section class="panel"><div class="title"><h2 id="caseTitle"></h2><div id="state" class="flag"></div></div>
-<div class="preview"><svg role="img" aria-labelledby="visualTitle" viewBox="0 0 480 270"><title id="visualTitle">Illustrated side-mirror bracket with detector annotation</title><defs>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sakura QC | Inspection review</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+<span class="wordmark">✿ Sakura QC</span>
+<span class="shift">STATION 03 / REVIEW CONSOLE</span>
+<span class="banner">SAMPLE WORKSPACE</span><a href="../project-demos.html">Portfolio ↗</a>
+</header>
+<main>
+<div class="workspace-title">
+<div>
+<span class="eyebrow">Inspection / Station 03</span>
+<h1>Review workstation</h1>
+</div>
+<span class="mode">Human disposition required</span>
+</div>
+<div class="shell-status" aria-label="Station overview">
+<div>
+<small>Awaiting review</small><strong id="pending">3</strong>
+</div>
+<div>
+<small>Decisions recorded</small><strong id="reviewed">0</strong>
+</div>
+<div>
+<small>Part family</small><strong>BRACKET A</strong>
+</div>
+<div>
+<small>Decision gate</small><strong>HUMAN QC</strong>
+</div>
+</div>
+<div class="grid">
+<section class="panel queue">
+<h2>Review queue</h2>
+<div id="queue" class="queue-list">
+</div>
+</section>
+<section class="panel">
+<div class="title">
+<h2 id="caseTitle">
+</h2>
+<div id="state" class="flag">
+</div>
+</div>
+<div class="evidence-tools">
+<small>Camera fixture / upper</small>
+<button id="toggleOverlay" aria-pressed="true" type="button">Hide detector overlay</button>
+</div>
+<div class="preview">
+<svg role="img" aria-labelledby="visualTitle" viewBox="0 0 480 270">
+<title id="visualTitle">Illustrated side-mirror bracket with detector annotation</title><defs>
 <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#3d5a4f" stroke-width=".6" fill="none"/></pattern>
 <linearGradient id="jig" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#3a4944"/><stop offset=".54" stop-color="#182925"/><stop offset="1" stop-color="#0b1816"/></linearGradient>
 <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#f5f1df"/><stop offset=".25" stop-color="#c8d1bc"/><stop offset=".42" stop-color="#e1dfc9"/><stop offset=".65" stop-color="#9fac98"/><stop offset=".82" stop-color="#7a8b80"/><stop offset="1" stop-color="#d2d8c8"/></linearGradient>
@@ -21,15 +69,35 @@
 <path d="M112 89L327 66 330 111 377 151 372 176 325 195 145 184 112 151Z" fill="none" stroke="#617970" stroke-width="4"/><path d="M112 85L328 63 334 110 382 151 376 179 325 199 143 188 107 151" fill="none" stroke="#ecf0d9" stroke-opacity=".8" stroke-width="2"/>
 <g fill="url(#hole)" stroke="#e2e5d0" stroke-width="2"><circle cx="145" cy="123" r="24"/><circle cx="305" cy="104" r="18"/><circle cx="329" cy="168" r="18"/></g>
 <path d="M235 165l39-8m-28 13 22-6m-177-79 9-7" stroke="#665b49" stroke-width="2" opacity=".77" stroke-linecap="round"/><path d="M0 0H480V270H0Z" fill="url(#vignette)"/>
-<path d="M18 50V19H49m382 0h31v31m0 171v31h-31m-382 0H18v-31" stroke="#9ebeb2" stroke-width="1.2" fill="none" opacity=".62"/><rect id="mark" fill="#ffbf6240" stroke="#ffbf62" stroke-width="3" stroke-dasharray="7 4"/><text id="svgLabel" x="19" y="246" fill="#f3fffa" font-size="14" font-family="monospace"></text></svg><div class="qc-marks"><span>▣ ANNOTATED VIEW</span><span>ILLUSTRATED CAMERA FEED</span></div></div>
-<small>Detector evidence · sample</small><p id="evidence"></p><button class="action" data-choice="Reject">Reject</button><button class="action secondary" data-choice="Pass">Pass</button><button class="action secondary" data-choice="Investigate">Investigate</button><p class="out" id="log" role="status"></p></section>
-<aside class="panel trace"><h2>Production trace</h2><dl class="detail" id="trace"></dl></aside></div><footer>Portfolio reconstruction. Illustrations and readings are synthetic; no production system is connected.</footer></main>
-<script>
-const rows=[
- {id:'BR-2401',defect:'Edge burr',confidence:94,line:'Line 3',machine:'CNC-03',tool:'T-04',lot:'B-07',coords:[87,72,39,43],e:'An irregular protrusion is visible along the outer rim. Compare the edge against the approved reference before rejecting.'},
- {id:'BR-2402',defect:'Surface scratch',confidence:87,line:'Line 1',machine:'CNC-01',tool:'T-07',lot:'B-08',coords:[217,151,67,30],e:'The marked surface contains a narrow linear feature. Confirm whether it is a scratch or reflected light.'},
- {id:'BR-2403',defect:'Hole edge anomaly',confidence:72,line:'Line 3',machine:'CNC-03',tool:'T-02',lot:'B-08',coords:[284,81,43,43],e:'The detector flagged a hole edge that may require a dimensional check. Use Investigate if the image is inconclusive.'}];
-let selected=0;const decisions={};const e=id=>document.getElementById(id);
-function render(){const r=rows[selected];e('queue').replaceChildren(...rows.map((x,i)=>{const b=document.createElement('button');b.setAttribute('aria-pressed',i===selected);const label=document.createElement('b');label.textContent=x.id;const sub=document.createElement('span');sub.textContent=decisions[x.id]||x.defect;b.append(label,sub);b.onclick=()=>{selected=i;render();e('queue').children[i].focus()};return b}));e('caseTitle').textContent=r.id;e('state').textContent=decisions[r.id]||'Awaiting review';e('evidence').textContent=r.e;e('svgLabel').textContent=r.defect+' · '+r.confidence+'% model confidence';['x','y','width','height'].forEach((k,i)=>e('mark').setAttribute(k,r.coords[i]));e('trace').replaceChildren(...Object.entries({Lot:r.lot,Line:r.line,Machine:r.machine,Tool:r.tool,'Review history':decisions[r.id]?'Human review: '+decisions[r.id]:'No human decision yet'}).map(([k,v])=>{const group=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;group.append(dt,dd);return group}));e('pending').textContent=rows.length-Object.keys(decisions).length;e('reviewed').textContent=Object.keys(decisions).length;e('log').textContent=decisions[r.id]?'Decision for '+r.id+': '+decisions[r.id]+'.':'Select a disposition to update the review history.';}
-document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{decisions[rows[selected].id]=b.dataset.choice;render()});render();
-</script></html>
+<path d="M18 50V19H49m382 0h31v31m0 171v31h-31m-382 0H18v-31" stroke="#9ebeb2" stroke-width="1.2" fill="none" opacity=".62"/><rect id="mark" fill="#ffbf6240" stroke="#ffbf62" stroke-width="3" stroke-dasharray="7 4"/><text id="svgLabel" x="19" y="246" fill="#f3fffa" font-size="14" font-family="monospace"></text>
+</svg>
+<div class="qc-marks">
+<span>▣ ANNOTATED VIEW</span>
+<span>ILLUSTRATED CAMERA FEED</span>
+</div>
+</div>
+<small>Detector evidence · sample</small>
+<p id="evidence">
+</p>
+<button class="action" data-choice="Reject">Reject</button>
+<button class="action secondary" data-choice="Pass">Pass</button>
+<button class="action secondary" data-choice="Investigate">Investigate</button>
+<p class="out" id="log" role="status">
+</p>
+</section>
+<aside class="panel trace">
+<h2>Production trace</h2>
+<dl class="detail" id="trace">
+</dl>
+<h2 class="history-title">Decision history</h2>
+<ol id="history" aria-label="Decision history">
+</ol>
+</aside>
+</div>
+<footer>Portfolio reconstruction. Illustrations and readings are synthetic; no production system is connected.</footer>
+</main>
+<script src="domain.js">
+</script>
+<script src="app.js">
+</script></body>
+</html>

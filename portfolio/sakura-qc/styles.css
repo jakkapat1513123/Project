@@ -1,0 +1,315 @@
+:root {
+  color-scheme:light;
+  --ink:#152c28;
+  --mut:#516964;
+  --line:#dce7e1;
+  --green:#064e3b;
+  --mist:#f0f5f1}
+* {
+  box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--mist);
+  font:15px system-ui;
+  color:var(--ink)}
+header {
+  background:#102c26;
+  color:white;
+  padding:20px max(5vw,16px);
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  align-items:center}
+header a {
+  color:#b9f1d8}
+.wordmark {
+  font-size:20px;
+  font-weight:750}
+small,.eyebrow {
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  font-weight:750}
+.eyebrow {
+  color:#247357}
+main {
+  max-width:1340px;
+  margin:auto;
+  padding:32px max(3vw,16px)}
+h1 {
+  font-size:clamp(32px,5vw,57px);
+  margin:6px 0;
+  letter-spacing:-.055em}
+p {
+  line-height:1.6;
+  color:var(--mut)}
+.intro {
+  max-width:720px}
+.metrics {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:22px 0}
+.metrics span {
+  border:1px solid var(--line);
+  background:white;
+  padding:9px 12px;
+  border-radius:6px}
+.grid {
+  display:grid;
+  grid-template-columns:minmax(200px,.9fr) minmax(300px,1.7fr) minmax(200px,.85fr);
+  gap:15px;
+  align-items:start}
+.panel {
+  background:white;
+  border:1px solid var(--line);
+  padding:16px;
+  border-radius:11px;
+  min-width:0}
+h2 {
+  font-size:19px;
+  margin:0 0 14px}
+.queue button {
+  display:block;
+  text-align:left;
+  width:100%;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:11px;
+  margin:7px 0;
+  color:var(--ink)}
+.queue button[aria-pressed=true] {
+  background:#e2f4eb;
+  border-color:#217458}
+.queue b,.queue span {
+  display:block}
+.queue span {
+  margin-top:4px;
+  color:var(--mut)}
+button,select {
+  font:inherit;
+  cursor:pointer}
+.flag {
+  display:inline-block;
+  border-radius:100px;
+  background:#ffefda;
+  color:#773b02;
+  padding:5px 9px;
+  font-weight:700;
+  font-size:12px}
+.preview {
+  margin:12px 0;
+  background:#172e29;
+  border-radius:8px;
+  overflow:hidden}
+.preview svg {
+  display:block;
+  width:100%;
+  height:auto}
+.detail {
+  display:grid;
+  gap:10px;
+  margin:0}
+.detail div {
+  border-bottom:1px solid var(--line);
+  padding:0 0 10px}
+.detail dt {
+  color:var(--mut);
+  font-size:13px}
+.detail dd {
+  font-weight:700;
+  margin:3px 0 0}
+.action {
+  padding:9px 12px;
+  border:1px solid var(--green);
+  border-radius:6px;
+  color:white;
+  background:var(--green);
+  margin:4px 4px 4px 0}
+.action.secondary {
+  background:white;
+  color:var(--green)}
+.out {
+  min-height:3em;
+  font-size:14px;
+  margin-bottom:0}
+small {
+  color:var(--mut)}
+.shift {
+  font:12px ui-monospace,monospace;
+  color:#b9f1d8;
+  letter-spacing:.07em;
+  display:flex;
+  align-items:center;
+  gap:9px}
+.shift:before {
+  content:'';
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#84e1b4;
+  box-shadow:0 0 13px #81e1b4}
+.shell-status {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:#173a31;
+  color:#eefff7;
+  border:1px solid #2d574a;
+  border-radius:7px;
+  margin:25px 0 15px;
+  overflow:hidden}
+.shell-status div {
+  padding:12px 16px;
+  border-right:1px solid #456359}
+.shell-status small {
+  display:block;
+  color:#9fcbba;
+  margin-bottom:5px}
+.shell-status strong {
+  font:650 16px ui-monospace,monospace}
+.panel {
+  box-shadow:0 5px 13px #112f2210}
+.trace {
+  border-top:3px solid #1b6b53}
+.queue {
+  border-top:3px solid #1b6b53}
+.queue-list button b {
+  font-family:ui-monospace,monospace}
+.qc-marks {
+  font:12px ui-monospace,monospace;
+  display:flex;
+  justify-content:space-between;
+  color:#c4e4d8;
+  background:#112820;
+  padding:9px 11px;
+  gap:12px}
+.qc-marks span:first-child {
+  color:#ffe3b0}
+.trace dd {
+  font-family:ui-monospace,monospace}
+.banner {
+  font-size:11px;
+  letter-spacing:.08em;
+  background:#295541;
+  padding:5px 8px;
+  border-radius:3px;
+  color:white}
+.title {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px}
+footer {
+  margin-top:22px;
+  color:var(--mut);
+  font-size:13px}
+@media(max-width:999px) {
+  .grid {
+  grid-template-columns:1fr 2fr}
+.trace {
+  grid-column:1/-1}
+}
+@media(max-width:630px) {
+  .grid {
+  grid-template-columns:1fr}
+.trace {
+  grid-column:auto}
+.queue-list {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5px}
+.queue button {
+  margin:0}
+.title {
+  align-items:start}
+header {
+  flex-wrap:wrap}
+.shell-status {
+  grid-template-columns:1fr 1fr}
+.shell-status div {
+  border-bottom:1px solid #456359}
+.shift {
+  display:none}
+}
+header {
+  padding:11px 3vw;
+  position:sticky;
+  top:0;
+  z-index:2}
+main {
+  max-width:1600px;
+  padding-top:17px;
+  min-height:calc(100vh - 50px)}
+.workspace-title,.evidence-tools {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px}
+.workspace-title h1 {
+  font-size:28px;
+  letter-spacing:-.035em;
+  margin:5px 0 0}
+.mode {
+  color:var(--green);
+  font-size:12px;
+  background:white;
+  border:1px solid var(--line);
+  padding:6px 10px;
+  border-radius:4px}
+.shell-status {
+  margin-top:12px}
+.grid {
+  gap:0;
+  border:1px solid var(--line);
+  border-radius:8px;
+  overflow:hidden;
+  background:white;
+  align-items:stretch;
+  min-height:560px}
+.panel {
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  padding:20px}
+.queue {
+  background:#f1f7f3;
+  border-right:1px solid var(--line)}
+.trace {
+  border-left:1px solid var(--line)}
+.history-title {
+  font-size:16px;
+  margin-top:20px}
+#history {
+  padding-left:22px;
+  color:var(--mut)}
+#history li {
+  margin:6px 0}
+.evidence-tools button {
+  background:white;
+  color:var(--green);
+  border:1px solid var(--line);
+  border-radius:5px;
+  padding:5px 8px}
+.preview svg {
+  max-height:460px}
+@media(max-width:999px) {
+  .trace {
+  border-left:0;
+  border-top:1px solid var(--line)}
+}
+@media(max-width:630px) {
+  header {
+  position:static}
+.workspace-title {
+  align-items:start}
+.mode {
+  max-width:115px}
+.panel {
+  padding:13px}
+.queue {
+  border:0;
+  border-bottom:1px solid var(--line)}
+.evidence-tools {
+  margin-top:10px}
+}

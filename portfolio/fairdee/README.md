@@ -1,11 +1,9 @@
-# FairDee Club Q&A
+# FairDee: response inbox
 
-I wrote logic to notify the responsible committee member when a question remains unanswered past its deadline. This demo uses a controlled scenario clock and sends no real notifications.
+A case-competition portfolio demo of routing unanswered student-club questions to a responsible committee role after a deadline. The original personal contribution was notification logic; this browser inbox is a reconstruction. It uses sample messages and never sends notifications externally.
 
-## Try it
+Open [index.html](./index.html) with a browser or run `python -m http.server 8000` in this folder. Keep the CSS and both scripts beside the HTML.
 
-Download and open [index.html](./index.html) in a modern browser. No packages or sign-in required.
-
-Close one question before its deadline, then click **Advance 30 minutes**. Compare it with an open overdue question in the escalation log. Advance again to check the same escalation is not repeated.
-
-[Back to the portfolio guide](../README.md)
+- Select a case to read the conversation. Record a simulated reply to mark it answered.
+- Advance the clock. Expired unanswered cases appear in the Escalated view and log once.
+- Reset to replay the scenario, or run `node --test escalation.test.js` to verify the workflow logic.

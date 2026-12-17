@@ -4,7 +4,7 @@ Computer Science student at Kasetsart University, Sriracha Campus. This collecti
 
 ## Explore the interactive demos
 
-Download this repository as a ZIP, extract it, and open [`portfolio/project-demos.html`](./project-demos.html) in a browser. The index links to all six demos. You can also [browse the project source](https://github.com/jakkapat1513123/Project/tree/main/portfolio) on GitHub.
+Download this repository as a ZIP, extract it, and open [`portfolio/project-demos.html`](./project-demos.html) in a browser. The index links to all six demos. Each project has its own page layout, controls, and source files. You can also [browse the project source](https://github.com/jakkapat1513123/Project/tree/main/portfolio) on GitHub.
 
 Each demo is a **browser reconstruction with sample data**, designed to give reviewers something to try. The demos do not run the original desktop apps, models, or hardware. Payment and sensor workflows are simulations.
 
@@ -17,6 +17,21 @@ Each demo is a **browser reconstruction with sample data**, designed to give rev
 | [FairDee Case Competition](./fairdee/) | Wrote notification logic to alert the responsible committee member when a student question passes its deadline. | Check an overdue question and explore the escalation workflow. |
 | [Cigarette Smoke Detector](./cigarette-smoke-detector/) | Contributed to a cigarette smoke detection prototype. | View simulated readings and see how alert states change. |
 
-### Run from a local server (optional)
+## Read the source and run the tests
 
-From the repository root, run `python -m http.server 8000` and open `http://localhost:8000/portfolio/project-demos.html`. No package installation, keys or login are needed.
+Each project folder has its own `README.md`, `index.html`, stylesheet, browser code, and tests for its rules. Start with that project's guide for its file map and example workflow. The demos share the gallery link, not an application layout or UI template.
+
+### Open in a browser
+
+From the repository root, run `python -m http.server 8000` and open `http://localhost:8000/portfolio/project-demos.html`. Alternatively, open the gallery directly after extracting the ZIP. No package installation, API key, or sign-in is needed.
+
+### Run all logic tests
+
+Use Node.js 20 or newer. From the repository root:
+
+```sh
+cd portfolio
+node --test
+```
+
+The tests cover behavior such as cart validation, overlapping bookings, inspection decisions, loan availability, deadline escalation and synthetic signal thresholds. Some demos save sample records in the current browser; none send payments or notifications, run models, or connect to real devices.

@@ -1,16 +1,47 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FairDee · Escalation Desk</title><style>
-*{box-sizing:border-box}body{margin:0;color:#201b34;background:#f4f2fa;font:1rem/1.55 system-ui,sans-serif}.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}aside{background:#201834;color:#fff;padding:1.5rem;display:flex;flex-direction:column;gap:1rem}aside a{color:#dbceff}aside p{color:#c9c0db;font-size:.9rem}main{max-width:1150px;width:100%;padding:clamp(1rem,4vw,3rem)}h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.05;letter-spacing:-.055em;margin:.4rem 0}p{margin:.4rem 0}.pill{background:#ddd1fc;border-radius:2rem;padding:.3rem .75rem;font-size:.78rem;font-weight:700;color:#422675}.clock{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:1.6rem 0}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(235px,1fr);gap:1rem}.panel{background:#fff;border:1px solid #ded8ed;border-radius:14px;padding:1rem}h2{font-size:1.15rem;margin:.3rem 0 1rem}.queue{display:grid;gap:.6rem}.case{border:1px solid #e4dfef;padding:.8rem;border-radius:9px;display:flex;gap:.65rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.case small{display:block;color:#655a78}.case .critical{color:#a13258}.case .ok{color:#146451}button{font:inherit;border:1px solid #aaa0bb;border-radius:8px;padding:.55rem .75rem;background:#fff;color:#33284e;cursor:pointer}button.primary{background:#4828a0;color:white;border-color:#4828a0}button:disabled{opacity:.55;cursor:not-allowed}button:not(:disabled):hover{filter:brightness(.94)}:focus-visible{outline:3px solid #895ce4;outline-offset:3px}.log{padding-left:1.2rem;color:#514764;font-size:.9rem}.log li{margin-bottom:.6rem}#status{min-height:1.6em;font-weight:600;color:#4828a0}.subtle{color:#5b506b}footer{margin-top:1rem;color:#5b506b;font-size:.85rem}@media(max-width:780px){.shell,.layout{grid-template-columns:1fr}aside{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap}aside p{display:none}}
-
-/* Operator console */
-body{background:radial-gradient(ellipse at 100% 0,#dcd6f9 0,transparent 55%),#f4f2fa}.shell{grid-template-columns:210px minmax(0,1fr)}aside{background:linear-gradient(165deg,#292044,#1b1430 72%);box-shadow:inset -1px 0 #443866}.brand{display:flex;align-items:center;gap:.6rem;font-size:1.02rem}.brand:before{content:"↗";display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#7952ca;color:white}.rail-menu{margin:1.5rem 0 0;font-size:.8rem;letter-spacing:.12em;color:#b9a5df}.rail-item{border-left:3px solid #b79cf5;padding:.45rem .7rem;background:#473463;border-radius:0 7px 7px 0}.clock{padding:.85rem;border:1px solid #ded7ee;background:#ffffffa8;border-radius:12px}.clock strong{font-variant-numeric:tabular-nums;margin-right:auto}.panel{box-shadow:0 8px 24px #3925680b}.group{padding:.5rem 0 1rem}.group:last-child{padding-bottom:0}.group h3{margin:0 0 .3rem;font-size:.76rem;text-transform:uppercase;letter-spacing:.13em;color:#5d4b78}.group h3::before{content:"";display:inline-block;width:7px;height:7px;vertical-align:2px;border-radius:50%;background:#8a6ac7;margin-right:8px}.group[data-kind="Escalated"] h3::before{background:#b23763}.group[data-kind="Answered"] h3::before{background:#16816b}.case{margin-top:.5rem;border-left:3px solid #c9bae5;border-radius:4px 9px 9px 4px}.group[data-kind="Escalated"] .case{border-left-color:#b23763;background:#fff8fb}.log{list-style:none;padding:0 0 0 1rem;border-left:1px solid #d9cce9}.log li{position:relative;line-height:1.4;padding-bottom:.5rem}.log li:before{content:"";position:absolute;left:-1.24rem;top:.37em;background:#7147be;width:7px;height:7px;border-radius:50%}
-@media(max-width:780px){.shell{grid-template-columns:1fr}.rail-menu,.rail-item{display:none}.layout{grid-template-columns:1fr}}
-</style><div class="shell"><aside><strong class="brand">FairDee / OPS</strong><a href="../project-demos.html">← Project portfolio</a><span class="rail-menu">WORKSPACE</span><span class="rail-item">Escalation desk</span><p>Reconstructed interface for the deadline-based notifications built during the FairDee case competition.</p></aside><main><span class="pill">SIMULATED OPERATIONS</span><h1>Escalation desk</h1><p class="subtle">Track unanswered club questions and see which committee role gets notified when a deadline passes.</p><div class="clock"><strong id="now"></strong><button class="primary" id="advance">Advance 30 minutes</button><button id="reset">Reset scenario</button></div><div class="layout"><section class="panel"><h2>Question queue <span class="pill" id="count"></span></h2><div class="queue" id="queue"></div></section><section class="panel"><h2>Notification log</h2><p class="subtle">A deadline sends at most one simulated notification per open question.</p><ol class="log" id="log"></ol></section></div><p role="status" id="status"></p><footer>Sample cases only. No live messages are sent; reset starts the same scenario over.</footer></main></div><script>
-const sample=[{id:'Q-108',title:'Can we reserve a practice room?',owner:'Facilities committee',due:555},{id:'Q-109',title:'When do volunteer sign-ups close?',owner:'Events committee',due:585},{id:'Q-110',title:'How do I submit reimbursement?',owner:'Finance committee',due:660}];
-let minute,items,events; const e=id=>document.getElementById(id);
-const time=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
-function reset(){minute=540;items=sample.map(x=>({...x,closed:false,notified:false}));events=[];render();e('status').textContent='Scenario reset to 09:00.'}
-function render(){e('now').textContent='Scenario clock · '+time(minute);e('count').textContent=items.filter(x=>!x.closed).length+' open';e('queue').innerHTML=['Escalated','Awaiting response','Answered'].map(state=>{const group=items.filter(x=>(x.closed?'Answered':x.notified?'Escalated':'Awaiting response')===state);return '<section class="group" data-kind="'+state+'"><h3>'+state+' · '+group.length+'</h3>'+(group.map(x=>'<article class="case"><div><small>'+x.id+' · '+x.owner+' · Due '+time(x.due)+'</small><strong>'+x.title+'</strong><small class="'+(x.closed?'ok':x.notified?'critical':'')+'">'+(x.closed?'Answered':x.notified?'Escalated':'Awaiting response')+'</small></div><button data-close="'+x.id+'" '+(x.closed?'disabled':'')+'>Mark answered</button></article>').join('')||'<small class="subtle">No cases</small>')+'</section>'}).join('');e('log').innerHTML=events.map(x=>'<li>'+x+'</li>').join('')||'<li>No notifications yet.</li>'}
-e('advance').onclick=()=>{if(minute>=720)return;minute+=30;let n=0;for(const item of items){if(!item.closed&&!item.notified&&item.due<=minute){item.notified=true;events.unshift('<strong>'+time(minute)+' · '+item.id+'</strong><br>Escalated to '+item.owner+'.');n++}}render();e('advance').disabled=minute>=720;if(minute>=720)e('reset').focus();e('status').textContent=n?n+' new '+(n===1?'notification.':'notifications.'):'No additional notifications.'};
-e('reset').onclick=()=>{e('advance').disabled=false;reset()};
-e('queue').onclick=ev=>{const id=ev.target.closest('button')?.dataset.close;if(!id)return;const item=items.find(x=>x.id===id);if(!item||item.closed)return;item.closed=true;render();e('advance').focus();e('status').textContent=id+' marked answered. No future escalation.'};reset();
-</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FairDee · Response Inbox</title>
+  <link rel="stylesheet" href="./inbox.css">
+  <script defer src="./escalation.js"></script>
+  <script defer src="./inbox.js"></script>
+</head>
+<body>
+  <div class="workspace">
+    <aside class="rail" aria-label="Inbox views">
+      <a href="../project-demos.html">← Portfolio</a>
+      <div class="logo"><span aria-hidden="true">↗</span> FairDee</div>
+      <p class="rail-label">CASE OPS / SIMULATION</p>
+      <nav id="views" aria-label="Queue filters">
+        <button data-view="all" aria-pressed="true">All questions</button>
+        <button data-view="open" aria-pressed="false">Awaiting response</button>
+        <button data-view="escalated" aria-pressed="false">Escalated</button>
+        <button data-view="answered" aria-pressed="false">Answered</button>
+      </nav>
+      <section class="scenario" aria-label="Scenario controls">
+        <small>SCENARIO CLOCK</small>
+        <strong id="now"></strong>
+        <button id="advance">Advance 30 minutes</button>
+        <button id="reset">Reset scenario</button>
+      </section>
+    </aside>
+    <main aria-label="Response inbox">
+      <section class="inbox" aria-labelledby="inbox-title">
+        <h1 id="inbox-title">Response inbox</h1>
+        <p id="summary"></p>
+        <div id="queue" class="queue"></div>
+      </section>
+      <section class="thread" id="thread" aria-label="Question conversation"></section>
+    </main>
+    <aside class="timeline" aria-labelledby="timeline-title">
+      <h2 id="timeline-title">Activity</h2>
+      <span class="subtle">Chronological audit trail</span>
+      <ol id="log"></ol>
+      <div class="notice">Sample cases only. Notifications are simulated and are never sent to a live recipient.</div>
+    </aside>
+  </div>
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

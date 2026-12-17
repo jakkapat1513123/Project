@@ -1,24 +1,72 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The School Store | Ordering concept</title><style>
-*{box-sizing:border-box}body{margin:0;background:#faf6ee;color:#39291e;font:16px/1.5 system-ui,sans-serif}header,main,footer{max-width:1160px;margin:auto;padding:24px clamp(18px,5vw,58px)}header{display:flex;justify-content:space-between;border-bottom:1px solid #dfd3bf;align-items:center}a{color:inherit;text-underline-offset:4px}.brand{font-weight:850;letter-spacing:.13em}.hero{background:#ebb97f;border-radius:3px;padding:38px 28px;margin-bottom:28px}h1,h2,h3{margin:0;font-family:Georgia,serif}h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:.95}h2{font-size:1.75rem}.eyebrow{font-size:.76rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.layout{display:grid;grid-template-columns:1fr 320px;gap:22px}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.product,.cart{background:#fffdf7;border:1px solid #dfd3bf;padding:17px}.tile{height:78px;display:grid;place-items:center;background:#f2d1a3;font-size:2.2rem;margin-bottom:10px}.product:nth-child(even) .tile{background:#e4e4bd}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}button{font:inherit;font-weight:700;cursor:pointer;background:#513628;color:white;border:0;border-radius:3px;padding:8px 12px}button:disabled{opacity:.52;cursor:not-allowed}button.secondary{background:#eaddca;color:#39291e}button:focus-visible,a:focus-visible{outline:3px solid #006f83;outline-offset:3px}ul{list-style:none;padding:0;margin:12px 0}li{border-bottom:1px solid #e9dfcc;padding:8px 0}.order{border-top:1px solid #dfd3bf;padding:8px 0}.muted{color:#6e5745;font-size:.88rem}@media(max-width:720px){.layout{grid-template-columns:1fr}.hero{padding:26px 18px}header{gap:15px}.product{padding:11px}.row{flex-wrap:wrap}}
-
-body{background:#f6f1e7}header{padding-block:19px}.brand{display:flex;align-items:center;gap:11px}.brand:before{content:"S";display:grid;place-items:center;width:32px;height:32px;background:#513628;color:#fff;border-radius:50%;font-family:Georgia}
-.hero{position:relative;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;padding:0 0 0 clamp(20px,5vw,55px);min-height:300px;overflow:hidden;background:#ebba81;border-radius:16px;isolation:isolate}.hero-copy{position:relative;z-index:1;padding-block:29px}.hero-copy p:last-child{max-width:36ch}.hero h1{font-weight:500;letter-spacing:-.065em}.hero svg{display:block;width:100%;min-width:260px;max-height:320px}.hero-note{display:inline-block;margin-top:8px;padding:5px 10px;border:1px solid #8e5d39;border-radius:99px;font-size:.75rem;font-weight:700}
-.shelf-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #dfd3bf;padding-bottom:9px;gap:10px}.shelf-head h2{font-weight:500}.products{gap:15px}.product{padding:10px 10px 14px;border-radius:10px;box-shadow:0 3px 0 #39291e0c}.product h3,.product .row{margin-inline:5px}.tile{border-radius:5px;height:112px;background:radial-gradient(ellipse at center,#f9eccf,#eac490);font-size:3rem}.product:nth-child(even) .tile{background:radial-gradient(ellipse at center,#f9f8df,#d4d6a8)}
-.cart{position:relative;padding:22px;background:#fffaf0;filter:drop-shadow(0 6px 8px #51362813);border-top:4px double #513628;border-radius:4px}.cart:after{position:absolute;content:"";inset:auto -1px -7px;height:7px;background:conic-gradient(from -45deg at 50% 100%,#fffaf0 90deg,transparent 0) 0 0/14px 7px}.cart h2{font-weight:500}.cart #place{width:100%}.cart-stamp{font:700 .66rem ui-monospace,monospace;letter-spacing:.15em;color:#7b5942;margin-bottom:5px}.history{margin-top:26px}.history h2{font-size:1.28rem}.history .order{border-bottom:1px dotted #b7a28b}.layout{align-items:start}.muted{color:#684e3d}
-@media(max-width:720px){.hero{min-height:0;grid-template-columns:1fr;padding:0 18px}.hero-copy{padding-bottom:0}.hero svg{min-width:0;max-height:150px}.tile{height:93px}}
-</style></head><body><header><div class="brand">THE SCHOOL STORE</div><a href="../project-demos.html">Portfolio ↗</a></header><main><section class="hero"><div class="hero-copy"><p class="eyebrow">The stationery collection</p><h1>Ready for class.</h1><p>Pick everyday classroom supplies and try an order from cart to collection.</p><span class="hero-note">Sample catalogue · Browser reconstruction</span></div><svg viewBox="0 0 390 275" role="img" aria-label="Illustration of stacked notebooks and a pencil"><defs><pattern id="paper-dot" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".75" fill="#754d32" opacity=".21"/></pattern></defs><path d="M48 226c52-80 202-182 308-148" fill="none" stroke="#fbdfb4" stroke-width="56" stroke-linecap="round" opacity=".7"/><circle cx="277" cy="125" r="113" fill="url(#paper-dot)"/><g transform="translate(158 54) rotate(16)"><rect width="107" height="164" rx="8" fill="#73513e"/><rect x="4" y="7" width="102" height="151" rx="5" fill="#fff1cb"/><rect x="11" y="0" width="97" height="149" rx="5" fill="#a14934"/></g><g transform="translate(130 52) rotate(-16)"><rect x="2" y="4" width="98" height="153" rx="6" fill="#523d2b"/><rect y="0" width="102" height="145" rx="6" fill="#33534b"/><rect x="22" y="29" width="65" height="37" rx="4" fill="#f4ddb5"/><path d="M34 44h43m-43 8h30" stroke="#856c54" stroke-width="2"/><path d="M9 13v117" stroke="#719284" stroke-width="2"/></g><g transform="translate(180 229) rotate(-13)"><path d="M0 0h138v11H0l-13-5.5z" fill="#ffdf69"/><path d="M-13 5.5 0 0v11z" fill="#f6d6ab"/><path d="M-13 5.5-8 3.4v4.2z" fill="#513628"/><path d="M132 0h13q7 0 7 5.5t-7 5.5h-13z" fill="#cf7b70"/></g></svg></section><div class="layout"><section><div class="shelf-head"><h2>Supply shelf</h2><span class="muted">04 essentials</span></div><div id="catalog" class="products"></div></section><aside><section class="cart"><div class="cart-stamp">ORDER SLIP / 01</div><h2>Your basket</h2><ul id="basket"></ul><div class="row"><strong>Total</strong><strong id="total"></strong></div><p><button id="place">Place demo order</button></p><p class="muted">Sample stock and prices · no payment or personal details</p></section><section class="history" aria-labelledby="orders-label"><h2 id="orders-label">Order history</h2><div id="orders"></div></section></aside></div><p id="notice" role="status" aria-live="polite"></p></main><footer>Portfolio demo · Reconstructed from a school ordering project. Data stays in this browser tab.</footer>
-<script>
-const products=[['Notebook',25,'📓'],['Pencil',5,'✏️'],['Ruler',12,'📏'],['Document folder',18,'📁']];
-const state={cart:{},orders:[]}, by=id=>document.getElementById(id);
-const money=n=>n+' THB';
-const orderTotal=cart=>Object.entries(cart).reduce((sum,[i,q])=>sum+products[i][1]*q,0);
-function alter(i,delta){const q=(state.cart[i]||0)+delta;if(q>0)state.cart[i]=q;else delete state.cart[i];render();}
-function place(){if(!Object.keys(state.cart).length)return;state.orders.push({id:state.orders.length+1,cart:{...state.cart},collected:false});state.cart={};render();by('notice').textContent='Demo order placed. Ready to collect.';}
-function collect(i){state.orders[i].collected=true;render();by('notice').textContent='Order marked as collected.';}
-function render(){
- by('catalog').innerHTML=products.map(([name,price,icon],i)=>'<article class="product"><div class="tile" aria-hidden="true">'+icon+'</div><h3>'+name+'</h3><div class="row"><span>'+money(price)+'</span><button aria-label="Add '+name+'" onclick="alter('+i+',1)">Add</button></div></article>').join('');
- by('basket').innerHTML=Object.entries(state.cart).map(([i,q])=>'<li class="row"><span>'+products[i][0]+' × '+q+'</span><button class="secondary" aria-label="Remove one '+products[i][0]+'" onclick="alter('+i+',-1)">−</button></li>').join('')||'<li>Your basket is empty.</li>';
- by('total').textContent=money(orderTotal(state.cart)); by('place').disabled=!Object.keys(state.cart).length;
- by('orders').innerHTML=state.orders.map(({id,cart,collected},i)=>'<article class="order"><strong>Order '+String(id).padStart(3,'0')+'</strong><p class="muted">'+Object.values(cart).reduce((a,b)=>a+b,0)+' items · '+money(orderTotal(cart))+'</p>'+(collected?'Collected':'<button class="secondary" onclick="collect('+i+')">Mark collected</button>')+'</article>').join('')||'<p class="muted">No orders yet.</p>';
-}by('place').addEventListener('click',place);render();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Study Goods / Campus Supply</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="shopbar">
+    <a class="shopmark" href="#top">study<span>goods.</span></a>
+    <nav aria-label="Store links"><a href="#collections">Collections</a><a href="#products">Shop</a><a href="../project-demos.html">Portfolio ↗</a></nav>
+    <button id="cart-open" type="button">Bag <b id="cart-count">0</b></button>
+  </header>
+  <main id="top">
+    <section class="campaign" aria-labelledby="campaign-title">
+      <div>
+        <p class="overline">Campus collection / 01</p>
+        <h1 id="campaign-title">New term.<br><i>Fresh goods.</i></h1>
+        <p>Everyday essentials that belong in your bag.</p>
+        <a href="#products" class="shop-now">Shop the edit <span>↗</span></a>
+      </div>
+      <svg class="hero-art" viewBox="0 0 440 340" role="img" aria-label="Illustrated notebook, eraser and pencil">
+        <circle cx="235" cy="168" r="143" fill="#efdfb1"/>
+        <ellipse cx="220" cy="294" rx="152" ry="22" fill="#171518" opacity=".16"/>
+        <g transform="translate(159 29) rotate(14)">
+          <rect width="148" height="227" rx="11" fill="#101820"/>
+          <rect x="8" y="7" width="142" height="216" rx="8" fill="#f1e9d7"/>
+          <rect x="10" width="144" height="210" rx="9" fill="#463f78"/>
+          <path d="M28 20v175M36 20v175" stroke="#a09acc" opacity=".45"/>
+          <rect x="52" y="40" width="82" height="58" rx="5" fill="#eee6cd"/>
+          <path d="M62 59h58m-58 11h41" stroke="#463f78" stroke-width="3" opacity=".5"/>
+        </g>
+        <g transform="translate(50 255) rotate(-21)">
+          <path d="M0 6 17 0h203v12H17z" fill="#ffbc58"/>
+          <path d="M0 6 17 0v12z" fill="#f1dbc2"/>
+          <path d="M0 6 7 3.5v5z" fill="#1d1722"/>
+          <rect x="209" y="0" width="20" height="12" rx="3" fill="#bb6754"/>
+        </g>
+        <g transform="translate(330 209) rotate(21)">
+          <rect width="71" height="45" rx="9" fill="#b36d58"/>
+          <rect width="71" height="38" rx="9" fill="#e89283"/>
+          <path d="M19 0v38" stroke="#f0a194" stroke-width="6"/>
+        </g>
+      </svg>
+    </section>
+    <section id="collections" class="collections" aria-label="Shop by collection">
+      <button data-category="Paper" class="collection pink"><span>01 / Paper</span><strong>Take note.</strong><b aria-hidden="true">▤</b></button>
+      <button data-category="Desk" class="collection green"><span>02 / Desk</span><strong>Make a mark.</strong><b aria-hidden="true">✎</b></button>
+      <button data-category="Carry" class="collection purple"><span>03 / Carry</span><strong>Pack smart.</strong><b aria-hidden="true">▱</b></button>
+    </section>
+    <section id="products" class="showcase" aria-labelledby="featured">
+      <div class="section-head"><h2 id="featured">Featured essentials</h2><button id="all-products" type="button">View all</button></div>
+      <p id="results"></p>
+      <div id="catalog" class="shelf"></div>
+    </section>
+  </main>
+  <dialog id="cart" aria-labelledby="cart-title">
+    <div class="bag-header"><h2 id="cart-title">The Bag</h2><form method="dialog"><button aria-label="Close bag">×</button></form></div>
+    <div id="basket"></div>
+    <div class="total"><strong>Subtotal</strong><strong id="subtotal"></strong></div>
+    <button id="place-order" type="button">Place demo order</button>
+    <p class="note">Demo checkout only. No contact details, payment or shipping information needed.</p>
+    <p id="cart-status" role="status"></p>
+    <div class="pickup"><h3>Pickup history</h3><div id="pickup-list"></div></div>
+  </dialog>
+  <p class="status-toast" id="status-toast" role="status"></p>
+  <footer>Study Goods · Portfolio reconstruction of a school ordering workflow. Sample catalogue and local session state.</footer>
+</body>
+</html>

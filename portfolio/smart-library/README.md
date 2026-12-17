@@ -1,11 +1,9 @@
-# Smart Library
+# Smart Library: circulation kiosk
 
-I wired the ESP32 prototype, wrote its firmware, and tested it in Wokwi as part of a team. This standalone demo reconstructs the circulation workflow, not the hardware.
+A standalone reconstruction of the circulation workflow in the Smart Library project. Sample catalogue records are fictional, and checkouts stay in local browser storage. This does not connect to the course's ESP32 prototype or a production database.
 
-## Try it
+Open [index.html](./index.html) with a browser or run a server from this folder with `python -m http.server 8000` and visit `http://localhost:8000/`. Keep the accompanying CSS and JavaScript files in the same directory.
 
-Download and open [index.html](./index.html) in a modern browser. No packages or sign-in required.
-
-Search for a book, check it out, verify that a due date appears, then return it to restore availability. Loans are saved locally in this browser.
-
-[Back to the portfolio guide](../README.md)
+- Search by title, subject, or call number; select a result to inspect its record.
+- Check out a book, check its 14-day due date, then return it in the ledger.
+- Run `node --test loans.test.js` with Node.js to test search, checkout, return, and stored state.

@@ -1,26 +1,72 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Courtline | Facility booking concept</title><style>
-*{box-sizing:border-box}body{margin:0;background:#0b1420;color:#f4f8fb;font:16px/1.4 system-ui,sans-serif}a{color:#a1efca;text-underline-offset:4px}header,main,footer{max-width:1150px;margin:auto;padding:22px clamp(15px,4vw,45px)}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #344254;gap:16px}header strong{font-weight:850;letter-spacing:.18em}h1{margin:4px 0;font-size:clamp(2.3rem,7vw,4.2rem);line-height:1;letter-spacing:-.05em}h2{margin-top:0}.eyebrow{color:#8fe4b7;text-transform:uppercase;letter-spacing:.18em;font-size:.76rem;font-weight:800}.banner{padding:24px 0 28px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:15px}.panel{padding:18px;background:#142232;border:1px solid #304257;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 20px}.grid span{font:700 .72rem ui-monospace,monospace;text-align:center;padding:8px 3px;border-radius:4px;background:#25433e;color:#c7ffdf}.grid .busy{color:#ffd8b4;background:#4f3431}.grid .picked{outline:2px solid #b3fbff}label{display:block;margin:.7rem 0;font-weight:650}select,button{font:inherit;border-radius:6px;padding:9px 10px}select{display:block;width:100%;background:#0b1420;color:#fff;border:1px solid #526984;margin-top:4px}button{border:1px solid transparent;background:#9bf2bb;color:#122a22;font-weight:790;cursor:pointer}button.alt{background:transparent;color:#ebf7f8;border-color:#7791a7}button:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:3px solid #9cedff;outline-offset:3px}.record{border-top:1px solid #41536a;padding:13px 0}.record p{margin:.4rem 0;color:#c9d9e9}.actions{display:flex;gap:8px;flex-wrap:wrap}#notice{color:#fbcfaf;min-height:1.4em}.help,footer{color:#bbcede;font-size:.87rem}pre{white-space:pre-wrap;color:#bdf7d8}@media(max-width:760px){.layout{grid-template-columns:1fr}}
-
-body{background:#09111d}.banner{position:relative;min-height:205px;padding:36px 0;isolation:isolate;overflow:hidden}.banner h1{font-weight:850}.courtdrawing{position:absolute;z-index:-1;right:0;top:6px;width:clamp(170px,41vw,420px);height:auto;color:#6ab59a;opacity:.4}.panel{border-radius:13px}.panel h2{margin-bottom:.25rem}.layout{display:block}.scheduler{box-shadow:0 16px 35px #0004;padding:0}.scheduler-head{padding:17px 21px;border-bottom:1px solid #304257;display:flex;justify-content:space-between;gap:12px;align-items:center}.scheduler-head span{font:700 .74rem ui-monospace,monospace;color:#a8efc4}.board-scroll{overflow-x:auto;padding:16px 18px;scrollbar-color:#588378 #142232}.grid{display:grid;grid-template-columns:115px repeat(9,minmax(61px,1fr));gap:5px;align-items:stretch;min-width:696px;margin:0}.grid .axis,.grid .lane{display:flex;align-items:center;justify-content:center;background:#172636;color:#c5dbec}.grid .lane{justify-content:flex-start;padding:8px 10px}.grid .tick{font:700 .7rem ui-monospace,monospace;min-height:40px;border-radius:3px;padding:0;background:#1c3b36;color:#a5f0bc}.grid .tick.busy{background:repeating-linear-gradient(135deg,#4b2f32,#4b2f32 5px,#513538 5px,#513538 10px);color:#ffd8b4}.grid .tick.picked{outline:2px solid #b3fbff;outline-offset:-2px}.booking-bar{border-top:1px solid #304257;padding:14px 18px;display:grid;grid-template-columns:1.7fr repeat(2,.85fr) 1.25fr;align-items:end;gap:10px}.booking-bar label{margin:0;font-size:.8rem}.booking-bar button{width:100%;white-space:nowrap}.booking-summary{color:#c4e9d6;font-size:.8rem;margin:0 0 4px}.scheduler #notice{margin:0 18px 9px;font-size:.85rem}.ledger-panel{margin-top:19px;padding:21px}.ledger-panel #ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ledger-panel .record{border:1px solid #35475c;border-radius:6px;padding:10px}.ledger-panel .help{grid-column:1/-1}.legend{font-size:.75rem;color:#bdcfe0;margin:8px 18px 0}
-@media(max-width:760px){.booking-bar{grid-template-columns:1fr 1fr}.ledger-panel #ledger{grid-template-columns:1fr}.courtdrawing{opacity:.24}.scheduler-head{padding:13px}}
-</style></head><body><header><strong>COURTLINE</strong><a href="../project-demos.html">Portfolio ↗</a></header><main><section class="banner"><p class="eyebrow">Facility booking · Browser reconstruction</p><h1>Book a court.</h1><p>Pick a time, see the fee, and try the booking lifecycle.</p><svg class="courtdrawing" viewBox="0 0 430 180" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.4"><rect x="17" y="14" width="397" height="150" rx="4"/><rect x="36" y="28" width="359" height="122"/><path d="M216 28v122M36 89h359M113 28v122m204-122v122"/><circle cx="216" cy="89" r="34"/><path d="M36 58h49v62H36m359-62h-49v62h49" stroke-dasharray="4 4"/></g></svg></section><div class="layout"><section class="panel scheduler"><div class="scheduler-head"><div><h2>Facility timetable</h2><p class="help" style="margin:0">Select an open cell to populate the booking form.</p></div><span>DEMO DAY / 09–18</span></div><div class="legend">Open · Busy · Outlined cells = your selection</div><div class="board-scroll"><div class="grid" id="slots" aria-label="Hourly court availability"></div></div><form id="book" class="booking-bar"><label>Court<select id="court"><option value="0">Badminton · Court A · 100 THB/hr</option><option value="1">Football · Pitch A · 300 THB/hr</option><option value="2">Basketball · Court A · 150 THB/hr</option></select></label><label>Starts at<select id="start"></select></label><label>Duration<select id="duration"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option></select></label><div><p class="booking-summary" id="price"></p><button type="submit">Reserve time</button></div></form><p id="notice" role="status" aria-live="polite"></p></section><section class="panel ledger-panel"><h2>Booking ledger</h2><div id="ledger"></div><pre id="receipt"></pre></section></div></main><footer>Sample schedule and fees. Payments and receipts are simulated; nothing is sent or charged.</footer>
-<script>
-const courts=[['Badminton / Court A',100],['Football / Pitch A',300],['Basketball / Court A',150]], slots=Array.from({length:9},(_,i)=>i+9), bookings=[];
-const by=id=>document.getElementById(id);const hour=n=>String(n).padStart(2,'0')+':00';
-by('start').innerHTML=slots.map(h=>'<option value="'+h+'">'+hour(h)+'</option>').join('');
-function selected(){const court=+by('court').value,start=+by('start').value,dur=+by('duration').value;return{court,start,end:start+dur,fee:courts[court][1]*dur};}
-const clash=(court,start,end)=>bookings.some(b=>b.court===court&&b.status!=='Cancelled'&&start<b.end&&end>b.start);
-function render(){
- const p=selected();
- by('price').textContent='Estimated fee: '+p.fee+' THB';
- by('slots').innerHTML='<span class="axis">Court / Time</span>'+slots.map(h=>'<span class="axis">'+hour(h)+'</span>').join('')+courts.map(([court],i)=>'<span class="lane">'+court.split(' / ')[0]+'</span>'+slots.map(h=>{const busy=clash(i,h,h+1),picked=i===p.court&&h>=p.start&&h<p.end;return '<button type="button" class="tick'+(busy?' busy':'')+(picked?' picked':'')+'" aria-label="'+court+' '+hour(h)+(busy?' booked':' open')+'" '+(busy?'disabled':'onclick="pick('+i+','+h+')"')+'>'+(busy?'Busy':'Open')+'</button>';}).join('')).join('');
- by('ledger').innerHTML=bookings.map((b,i)=>'<article class="record"><strong>#'+(i+1)+' · '+courts[b.court][0]+'</strong><p>'+hour(b.start)+'–'+hour(b.end)+' · '+b.fee+' THB · '+b.status+'</p><div class="actions">'+(b.status==='Reserved'?'<button onclick="pay('+i+')">Simulate payment</button><button class="alt" onclick="cancel('+i+')">Cancel</button>':b.status==='Paid'?'<button class="alt" onclick="receipt('+i+')">Show receipt</button>':'')+'</div></article>').join('')||'<p class="help">No bookings yet.</p>';
-}
-function pick(c,h){by("court").value=String(c);by("start").value=String(h);render();}
-function reserve(){const p=selected();if(p.end>18)return 'Booking must end by 18:00.';if(clash(p.court,p.start,p.end))return 'This booking overlaps an existing reservation.';bookings.push({...p,status:'Reserved'});render();return 'Reserved. No payment has been made.'}
-function pay(i){if(bookings[i].status==='Reserved'){bookings[i].status='Paid';render();by('notice').textContent='Payment simulated; no charge made.';}}
-function cancel(i){if(bookings[i].status==='Reserved'){bookings[i].status='Cancelled';render();by('notice').textContent='Booking cancelled and time slot released.';}}
-function receipt(i){const b=bookings[i];if(b.status!=='Paid')return;by('receipt').textContent=['DEMO RECEIPT #'+(i+1),courts[b.court][0],hour(b.start)+'–'+hour(b.end),b.fee+' THB · simulated'].join('\n');}
-by('book').addEventListener('submit',e=>{e.preventDefault();by('notice').textContent=reserve();});
-['court','start','duration'].forEach(i=>by(i).addEventListener('change',render));render();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Courtline — Facility Scheduling</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="booking.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="identity">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="5" width="26" height="20" rx="4"/><path d="M15 5v20m-13-10h26"/><circle cx="15" cy="15" r="4"/></svg>
+      <strong>Courtline</strong><span>FACILITY SCHEDULER</span>
+    </div>
+    <a href="../project-demos.html">Portfolio ↗</a>
+  </header>
+  <main>
+    <nav class="tabs" aria-label="Scheduling views">
+      <button id="schedule-tab" type="button" aria-controls="schedule" aria-current="page">Schedule</button>
+      <button id="history-tab" type="button" aria-controls="history">Reservation ledger <span id="history-count">0</span></button>
+    </nav>
+    <section id="schedule" aria-labelledby="schedule-title">
+      <div class="toolbar">
+        <div>
+          <h1 id="schedule-title">Daily reservations</h1>
+          <p>Choose a date and select a time block to begin.</p>
+        </div>
+        <div class="date-controls">
+          <button id="previous" type="button" aria-label="Previous day">‹</button>
+          <label>Schedule date <input id="date" type="date"></label>
+          <button id="next" type="button" aria-label="Next day">›</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption id="table-date">Court availability</caption>
+          <thead id="time-head"></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="legend"><span>Open</span><span class="legend-busy">Reserved / paid</span><span class="legend-active">Selected</span></div>
+      <form id="reserve-form">
+        <label>Court <select id="court"></select></label>
+        <label>Starts at <select id="start"></select></label>
+        <label>Duration <select id="duration"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option></select></label>
+        <p id="estimate"></p>
+        <button type="submit" class="primary">Reserve time</button>
+      </form>
+      <p id="schedule-status" role="status"></p>
+    </section>
+    <section id="history" hidden aria-labelledby="history-title">
+      <div class="toolbar"><div><h1 id="history-title">Reservation ledger</h1><p>Review, cancel unpaid reservations, or simulate payment.</p></div><button type="button" id="back" class="plain">Back to schedule</button></div>
+      <div class="table-wrap">
+        <table class="ledger">
+          <caption>Reservations across demo days</caption>
+          <thead><tr><th scope="col">Reference</th><th scope="col">Facility / day</th><th scope="col">Time</th><th scope="col">Fee</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+          <tbody id="ledger"></tbody>
+        </table>
+      </div>
+      <p id="history-status" role="status"></p>
+    </section>
+  </main>
+  <dialog id="receipt-dialog" aria-labelledby="receipt-title">
+    <h2 id="receipt-title">Demo receipt</h2>
+    <pre id="receipt-content"></pre>
+    <form method="dialog"><button class="plain">Close receipt</button></form>
+  </dialog>
+  <footer>Browser reconstruction of a sports facility booking project. All schedules, fees and payment records are simulated.</footer>
+</body>
+</html>
