@@ -1,14 +1,22 @@
-# Jakkapat Srimek · Software Engineering Portfolio
+# Jakkapat Srimek — Software Development Portfolio
 
-Computer science student at Kasetsart University, Sriracha Campus. Selected projects in software development, computer vision and embedded systems.
+Computer Science student at Kasetsart University, Sriracha Campus. This collection covers web applications, Java, computer vision, and embedded prototypes.
 
-| Project folder | My contribution |
-| --- | --- |
-| [Sport Booking](./sport-booking/) | Developed a Java application for choosing a sport, selecting a time slot and reserving a facility. |
-| [School Ordering Website](./school-ordering/) | Built an HTML ordering website for my former school so users could place orders online. |
-| [Sakura QC](./sakura-qc/) | Used YOLO to locate defects on automotive side-mirror brackets and passed detections to Sakura AI for quality review. A human inspector makes the final decision. |
-| [Cigarette Smoke Detector](./cigarette-smoke-detector/) | Contributed to a project to detect cigarette smoke near the device. |
-| [Smart Library System · IoT Hackathon](./smart-library/) | Wired the circuit, programmed an ESP32 and tested the smart library system in Wokwi. |
-| [FairDee Case Competition](./fairdee/) | Developed a notification feature for club officers when a student question remained unanswered past its deadline. |
+## Explore the interactive demos
 
-Each folder contains its own README and standalone browser demo reconstructed for this portfolio. Open the folder and download its index.html to try it locally.
+Download this repository as a ZIP, extract it, and open [`portfolio/project-demos.html`](./project-demos.html) in a browser. The index links to all six demos. You can also [browse the project source](https://github.com/jakkapat1513123/Project/tree/main/portfolio) on GitHub.
+
+Each demo is a **browser reconstruction with sample data**, designed to give reviewers something to try. The demos do not run the original desktop apps, models, or hardware. Payment and sensor workflows are simulations.
+
+| Project | Original work and my contribution | Try in the demo |
+| --- | --- | --- |
+| [School Ordering Website](./school-ordering/) | Built an HTML ordering website for my former school. | Build an order, check the total, and record collection. |
+| [Sport Booking](./sport-booking/) | Contributed to a Java Swing desktop app for booking sports facilities. | Reserve a court and try an overlapping time slot. |
+| [Sakura QC](./sakura-qc/) | Built a Python pipeline that flags possible bracket defects with YOLO and sends detections to Sakura AI for analysis. The reviewer makes the final decision. | Examine a flagged case, record a decision, and inspect traceability. |
+| [Smart Library](./smart-library/) | Wired the ESP32 prototype, wrote its firmware, and tested it in Wokwi as part of a team. | Browse the catalogue, check out a book, and return it. |
+| [FairDee Case Competition](./fairdee/) | Wrote notification logic to alert the responsible committee member when a student question passes its deadline. | Check an overdue question and explore the escalation workflow. |
+| [Cigarette Smoke Detector](./cigarette-smoke-detector/) | Contributed to a cigarette smoke detection prototype. | View simulated readings and see how alert states change. |
+
+### Run from a local server (optional)
+
+From the repository root, run `python -m http.server 8000` and open `http://localhost:8000/portfolio/project-demos.html`. No package installation, keys or login are needed.

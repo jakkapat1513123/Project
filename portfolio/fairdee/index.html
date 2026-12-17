@@ -1,76 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FairDee Inbox | Jakkapat Srimek</title><style>*{box-sizing:border-box}body{margin:0;color:var(--ink,#232525);background:var(--paper,#fafafa);font:16px/1.5 'Segoe UI',Arial,sans-serif}main{max-width:1250px;margin:auto;padding:clamp(16px,3vw,42px)}h1,h2,h3,p{margin:0 0 .65em}h1{line-height:1.02;letter-spacing:-.055em;font-size:clamp(38px,6vw,76px)}h2{font-size:1.35rem}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid currentColor;background:transparent;border-radius:6px;padding:8px 13px}button:disabled{cursor:default;opacity:.52}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e49325;outline-offset:2px}label{display:grid;gap:3px;font-size:.85rem;font-weight:600}input,select,textarea{border:1px solid #939993;background:var(--field,white);padding:8px;max-width:100%;min-width:0;border-radius:5px}fieldset{margin:0;padding:0;border:0}form{display:grid;gap:11px}.actions{display:flex;flex-wrap:wrap;gap:7px}.primary{background:var(--btn,#263a36);color:var(--onbtn,white);border-color:var(--btn,#263a36);font-weight:650}.muted,small{opacity:.8}.item{padding:11px 0;border-bottom:1px solid #89968c55}.item:last-child{border:0}.stack{display:grid;gap:8px}.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}details>summary{cursor:pointer;font-weight:650}output{display:block}#message:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;background:#192523;color:white;padding:12px 20px;border-radius:8px;box-shadow:0 4px 20px #0003;z-index:10}#message.error{background:#862e27}footer{margin-top:35px;padding-top:12px;border-top:1px solid #92998e66;font-size:.8rem}.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.48fr);gap:24px}.scroll{overflow:auto}button.active{box-shadow:inset 0 0 0 2px currentColor}ol{padding-left:20px}@media(max-width:760px){.split{grid-template-columns:1fr}.line>*{min-width:0}}
-body{--paper:#f5f4fe;--ink:#31294b;--btn:#624bc2}main{max-width:1150px}.mailhead{padding:16px 0;margin-bottom:14px}.mailhead h1{font-size:38px}.mailbox{display:grid;grid-template-columns:minmax(235px,.72fr) minmax(0,1.3fr);min-height:490px;background:#fff;border:1px solid #dcd8ee;border-radius:18px;overflow:hidden}.left{padding:18px;background:#ebe8f7}.right{padding:clamp(15px,3vw,40px)}.tabs{display:flex;gap:5px;margin:10px 0}.tabs button{font-size:13px}.threads button{display:block;text-align:left;width:100%;border:0;background:#fff9;margin:7px 0;padding:13px}.threads small{display:block}.bubble{max-width:85%;border-radius:15px 15px 15px 2px;padding:14px;background:#eeedf7;margin:15px 0}.reply{margin-left:auto;background:#ddd7ff;border-radius:15px 15px 2px 15px}.composer{margin-top:18px;background:white;border-radius:12px;border:1px solid #d7d0ea;padding:14px}.composer form{padding-top:10px}@media(max-width:680px){.mailbox{grid-template-columns:1fr}.threads{max-height:180px;overflow:auto}}</style></head><body><main><header class="line mailhead"><h1>FairDee Inbox</h1><button id="scan">Check overdue questions</button></header><div class="mailbox"><aside class="left"><input id="search" placeholder="Search questions" aria-label="Search questions"><div class="tabs" id="tabs"></div><div class="threads" id="threads"></div></aside><section class="right"><div id="conversation"></div><form id="reply"><label>Your reply<textarea name="answer" rows="3" required></textarea></label><button class="primary">Send reply to local thread</button></form></section></div><details id="newQ" class="composer"><summary>Compose a question</summary><form id="compose"><label>Question<textarea name="subject" required rows="2"></textarea></label><label>Club officer<input name="owner" required></label><label>Reply due<input name="due" id="due" type="date" required></label><button class="primary">Create thread</button></form></details><footer>Jakkapat Srimek ? Portfolio demo ? Sample data is stored in this browser.</footer></main><output id="message" aria-live="polite"></output><script>
-const config={
-  "slug": "fairdee",
-  "title": "FairDee ? Club Question Desk",
-  "summary": "Track incoming questions and flag unanswered requests after their deadlines.",
-  "seed": [],
-  "fields": [
-    [
-      "subject",
-      "Question",
-      "text"
-    ],
-    [
-      "owner",
-      "Responsible officer",
-      "text"
-    ],
-    [
-      "due",
-      "Response deadline",
-      "date"
-    ],
-    [
-      "ref",
-      "Question",
-      "records"
-    ],
-    [
-      "answer",
-      "Reply",
-      "text"
-    ]
-  ],
-  "actions": {
-    "open": "Submit question",
-    "scan": "Check deadlines",
-    "reply": "Record answer"
-  },
-  "columns": [
-    "id",
-    "subject",
-    "owner",
-    "due",
-    "status",
-    "reminded",
-    "answer"
-  ],
-  "guide": [
-    "Create a question with an officer and response deadline. Use a past date to simulate an overdue request.",
-    "Check deadlines to record one local reminder per overdue unanswered question. No emails or messages are sent.",
-    "Select an item and record an answer. Answered items stay visible for follow-up and do not trigger more reminders."
-  ],
-  "tests": [
-    "Create an overdue question, then scan twice. The second scan should add zero reminders.",
-    "Answer before scanning; the answered question should not generate a reminder."
-  ]
-};
-const operate=function(s,v,a,c){if(a==="open"){c.need(v.subject,"Enter a question.");c.need(v.owner,"Assign a responsible officer.");c.date(v.due);s.push({id:c.id("Q"),subject:v.subject,owner:v.owner,due:v.due,status:"Open"});return "Question assigned."}if(a==="scan"){let n=0;for(let x of s){if(x.status==="Open"&&x.due<c.today&&!x.reminded){x.reminded=c.now;n++}}return n+" new local reminder(s)."}let x=c.record(s,v.ref);c.check(x.status==="Open","Question already answered.");c.need(v.answer,"Write a reply.");x.answer=v.answer;x.status="Answered";return "Reply recorded."};
-function context(){let d=new Date();return {today:[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),now:d.toISOString(),id:p=>p+'-'+crypto.randomUUID().slice(0,8),need(v,m){this.check(String(v||'').trim(),m)},check(b,m){if(!b)throw Error(m)},int(v,min,max){let n=Number(v);this.check(String(v).trim()!==''&&Number.isInteger(n)&&n>=min&&n<=max,'Enter a whole number from '+min+' to '+max+'.');return n},date(v){this.check(/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+'T12:00:00Z')),'Choose a valid date.')},record(s,id){let x=s.find(x=>x.id===id);this.check(x,'Choose a record first.');return x}}}
-
-const $=id=>document.getElementById(id);
-const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const key='portfolio-v2-'+config.slug;
-let records=structuredClone(config.seed);
-try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved))records=saved}catch{}
-function act(action,values){try{const next=structuredClone(records),message=operate(next,values,action,context());localStorage.setItem(key,JSON.stringify(next));records=next;paint();notify(message);return true}catch(error){notify(error.message,true);return false}}
-let timer;function notify(text,error=false){const out=$('message');out.textContent=text;out.className=error?'error':'';clearTimeout(timer);timer=setTimeout(()=>out.textContent='',5500)}
-function options(items){return items.map(x=>'<option>'+esc(x)+'</option>').join('')}
-function bindForm(id,fn){$(id).onsubmit=e=>{e.preventDefault();fn(Object.fromEntries(new FormData(e.currentTarget)))}}
-function btn(text,action,id){return '<button type="button" data-op="'+esc(action)+'" data-ref="'+esc(id)+'">'+esc(text)+'</button>'}
-function listenRows(id,fn){$(id).onclick=e=>{const b=e.target.closest('button[data-op]');if(b)fn(b.dataset.op,b.dataset.ref)}}
-function filterRows(rows,query){const q=query.trim().toLowerCase();return rows.filter(r=>Object.values(r).join(' ').toLowerCase().includes(q))}
-
-let current=records.at(-1)?.id,tab='All';$('newQ').open=!records.length;$('due').value=context().today;function paint(){let list=filterRows(records,$('search').value).filter(r=>tab==='All'||r.status===tab).reverse();if(!list.some(r=>r.id===current))current=list[0]?.id;let r=list.find(x=>x.id===current);$('tabs').innerHTML=['All','Open','Answered'].map(t=>'<button class="'+(tab===t?'active':'')+'" data-op="tab" data-ref="'+t+'">'+t+'</button>').join('');$('threads').innerHTML=list.map(x=>'<button class="'+(current===x.id?'active':'')+'" data-op="thread" data-ref="'+esc(x.id)+'"><b>'+esc(x.subject)+'</b><small>'+esc(x.owner)+' ? '+esc(x.status)+'</small></button>').join('')||'No matching questions.';$('conversation').innerHTML=r?'<h2>'+esc(r.owner)+'</h2><small>'+esc(r.id)+' ? Reply due '+esc(r.due)+(r.reminded?' ? Reminder recorded':'')+'</small><div class="bubble">'+esc(r.subject)+'</div>'+(r.answer?'<div class="bubble reply">'+esc(r.answer)+'</div>':''):'<h2>No thread selected</h2><p>Compose a question below to start a conversation.</p>';$('reply').hidden=!r||r.status!=='Open';$('reply').style.display=$('reply').hidden?'none':'grid'}
-listenRows('tabs',(a,t)=>{tab=t;paint()});listenRows('threads',(a,id)=>{current=id;$('reply').reset();paint()});$('search').oninput=paint;$('scan').onclick=()=>act('scan',{});bindForm('compose',v=>{if(act('open',v)){current=records.at(-1).id;tab='All';$('search').value='';$('newQ').open=false;$('compose').reset();$('due').value=context().today;paint()}});bindForm('reply',v=>act('reply',{...v,ref:current}));paint();</script></body></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FairDee · Escalation Desk</title><style>
+*{box-sizing:border-box}body{margin:0;color:#201b34;background:#f4f2fa;font:1rem/1.55 system-ui,sans-serif}.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}aside{background:#201834;color:#fff;padding:1.5rem;display:flex;flex-direction:column;gap:1rem}aside a{color:#dbceff}aside p{color:#c9c0db;font-size:.9rem}main{max-width:1150px;width:100%;padding:clamp(1rem,4vw,3rem)}h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.05;letter-spacing:-.055em;margin:.4rem 0}p{margin:.4rem 0}.pill{background:#ddd1fc;border-radius:2rem;padding:.3rem .75rem;font-size:.78rem;font-weight:700;color:#422675}.clock{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:1.6rem 0}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(235px,1fr);gap:1rem}.panel{background:#fff;border:1px solid #ded8ed;border-radius:14px;padding:1rem}h2{font-size:1.15rem;margin:.3rem 0 1rem}.queue{display:grid;gap:.6rem}.case{border:1px solid #e4dfef;padding:.8rem;border-radius:9px;display:flex;gap:.65rem;align-items:center;justify-content:space-between;flex-wrap:wrap}.case small{display:block;color:#655a78}.case .critical{color:#a13258}.case .ok{color:#146451}button{font:inherit;border:1px solid #aaa0bb;border-radius:8px;padding:.55rem .75rem;background:#fff;color:#33284e;cursor:pointer}button.primary{background:#4828a0;color:white;border-color:#4828a0}button:disabled{opacity:.55;cursor:not-allowed}button:not(:disabled):hover{filter:brightness(.94)}:focus-visible{outline:3px solid #895ce4;outline-offset:3px}.log{padding-left:1.2rem;color:#514764;font-size:.9rem}.log li{margin-bottom:.6rem}#status{min-height:1.6em;font-weight:600;color:#4828a0}.subtle{color:#5b506b}footer{margin-top:1rem;color:#5b506b;font-size:.85rem}@media(max-width:780px){.shell,.layout{grid-template-columns:1fr}aside{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap}aside p{display:none}}
+</style><div class="shell"><aside><strong>FairDee / CASE OPS</strong><a href="../project-demos.html">← Project portfolio</a><p>Reconstructed interface for the deadline-based notifications built during the FairDee case competition.</p></aside><main><span class="pill">SIMULATED OPERATIONS</span><h1>Escalation desk</h1><p class="subtle">Track unanswered club questions and see which committee role gets notified when a deadline passes.</p><div class="clock"><strong id="now"></strong><button class="primary" id="advance">Advance 30 minutes</button><button id="reset">Reset scenario</button></div><div class="layout"><section class="panel"><h2>Question queue <span class="pill" id="count"></span></h2><div class="queue" id="queue"></div></section><section class="panel"><h2>Notification log</h2><p class="subtle">A deadline sends at most one simulated notification per open question.</p><ol class="log" id="log"></ol></section></div><p role="status" id="status"></p><footer>Sample cases only. No live messages are sent; reset starts the same scenario over.</footer></main></div><script>
+const sample=[{id:'Q-108',title:'Can we reserve a practice room?',owner:'Facilities committee',due:555},{id:'Q-109',title:'When do volunteer sign-ups close?',owner:'Events committee',due:585},{id:'Q-110',title:'How do I submit reimbursement?',owner:'Finance committee',due:660}];
+let minute,items,events; const e=id=>document.getElementById(id);
+const time=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function reset(){minute=540;items=sample.map(x=>({...x,closed:false,notified:false}));events=[];render();e('status').textContent='Scenario reset to 09:00.'}
+function render(){e('now').textContent='Scenario clock · '+time(minute);e('count').textContent=items.filter(x=>!x.closed).length+' open';e('queue').innerHTML=items.map(x=>'<article class="case"><div><small>'+x.id+' · '+x.owner+' · Due '+time(x.due)+'</small><strong>'+x.title+'</strong><small class="'+(x.closed?'ok':x.notified?'critical':'')+'">'+(x.closed?'Answered':x.notified?'Escalated':'Awaiting response')+'</small></div><button data-close="'+x.id+'" '+(x.closed?'disabled':'')+'>Mark answered</button></article>').join('');e('log').innerHTML=events.map(x=>'<li>'+x+'</li>').join('')||'<li>No notifications yet.</li>'}
+e('advance').onclick=()=>{if(minute>=720)return;minute+=30;let n=0;for(const item of items){if(!item.closed&&!item.notified&&item.due<=minute){item.notified=true;events.unshift('<strong>'+time(minute)+' · '+item.id+'</strong><br>Escalated to '+item.owner+'.');n++}}render();e('advance').disabled=minute>=720;if(minute>=720)e('reset').focus();e('status').textContent=n?n+' new '+(n===1?'notification.':'notifications.'):'No additional notifications.'};
+e('reset').onclick=()=>{e('advance').disabled=false;reset()};
+e('queue').onclick=ev=>{const id=ev.target.closest('button')?.dataset.close;if(!id)return;const item=items.find(x=>x.id===id);if(!item||item.closed)return;item.closed=true;render();e('advance').focus();e('status').textContent=id+' marked answered. No future escalation.'};reset();
+</script></html>

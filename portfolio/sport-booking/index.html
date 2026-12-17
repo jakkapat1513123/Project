@@ -1,97 +1,22 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Courtline | Jakkapat Srimek</title><style>*{box-sizing:border-box}body{margin:0;color:var(--ink,#232525);background:var(--paper,#fafafa);font:16px/1.5 'Segoe UI',Arial,sans-serif}main{max-width:1250px;margin:auto;padding:clamp(16px,3vw,42px)}h1,h2,h3,p{margin:0 0 .65em}h1{line-height:1.02;letter-spacing:-.055em;font-size:clamp(38px,6vw,76px)}h2{font-size:1.35rem}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid currentColor;background:transparent;border-radius:6px;padding:8px 13px}button:disabled{cursor:default;opacity:.52}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e49325;outline-offset:2px}label{display:grid;gap:3px;font-size:.85rem;font-weight:600}input,select,textarea{border:1px solid #939993;background:var(--field,white);padding:8px;max-width:100%;min-width:0;border-radius:5px}fieldset{margin:0;padding:0;border:0}form{display:grid;gap:11px}.actions{display:flex;flex-wrap:wrap;gap:7px}.primary{background:var(--btn,#263a36);color:var(--onbtn,white);border-color:var(--btn,#263a36);font-weight:650}.muted,small{opacity:.8}.item{padding:11px 0;border-bottom:1px solid #89968c55}.item:last-child{border:0}.stack{display:grid;gap:8px}.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}details>summary{cursor:pointer;font-weight:650}output{display:block}#message:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;background:#192523;color:white;padding:12px 20px;border-radius:8px;box-shadow:0 4px 20px #0003;z-index:10}#message.error{background:#862e27}footer{margin-top:35px;padding-top:12px;border-top:1px solid #92998e66;font-size:.8rem}.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.48fr);gap:24px}.scroll{overflow:auto}button.active{box-shadow:inset 0 0 0 2px currentColor}ol{padding-left:20px}@media(max-width:760px){.split{grid-template-columns:1fr}.line>*{min-width:0}}
-body{--paper:#e5ecd6;--ink:#17281d;--btn:#264b29}.sporthead{background:#1b3d23;color:#f2ffc5;padding:clamp(18px,4vw,42px);border-radius:0 42px 0 0;border-bottom:8px solid #b9d74f}.sporthead h1{font-family:Impact,'Arial Narrow',sans-serif;text-transform:uppercase;font-style:italic}.sporthead input{color:#192c1b}.board{background:#f7faef;border:2px solid #345d38;margin:18px 0;padding:14px}.schedule{display:grid;grid-template-columns:120px repeat(9,minmax(53px,1fr));min-width:690px;gap:4px;align-items:stretch}.schedule>*{padding:11px 3px;text-align:center}.schedule b{text-align:left}.schedule button{border:0;border-radius:0;background:#d9e7bb}.schedule button.active{background:#203e26;color:white}.schedule button:disabled{background:#dfdcd3}.strip{padding:18px;background:#cdddab}.strip form{display:flex;align-items:end;flex-wrap:wrap}.strip strong{font-size:22px}.log{margin-top:24px}</style></head><body><main><header class="sporthead line"><div><b>Courtline</b><h1>Court timetable</h1></div><label>Booking date<input id="date" type="date"></label></header><section class="board scroll"><div class="schedule" id="grid"></div></section><section class="strip"><form id="reserve"><strong id="selection"></strong><label>Hours<input type="number" min="1" max="3" value="1" name="hours" required></label><label>Player or team<input name="player" required maxlength="180"></label><button class="primary">Reserve court</button></form></section><section class="log"><div class="line"><h2>Reservation log</h2><input id="search" type="search" placeholder="Find a reservation" aria-label="Find a reservation"></div><div id="bookings"></div></section><footer>Jakkapat Srimek ? Portfolio demo ? Sample data is stored in this browser.</footer></main><output id="message" aria-live="polite"></output><script>
-const config={
-  "slug": "sport-booking",
-  "title": "Sport Booking",
-  "summary": "Reserve a court, track fees and manage cancellations.",
-  "seed": [],
-  "fields": [
-    [
-      "court",
-      "Court",
-      [
-        "Badminton A",
-        "Football A",
-        "Basketball A"
-      ]
-    ],
-    [
-      "date",
-      "Booking date",
-      "date"
-    ],
-    [
-      "hour",
-      "Start time",
-      [
-        "09:00",
-        "10:00",
-        "11:00",
-        "12:00",
-        "13:00",
-        "14:00",
-        "15:00",
-        "16:00",
-        "17:00"
-      ]
-    ],
-    [
-      "hours",
-      "Duration (hours)",
-      "number",
-      1
-    ],
-    [
-      "player",
-      "Player / team",
-      "text"
-    ],
-    [
-      "ref",
-      "Reservation",
-      "records"
-    ]
-  ],
-  "actions": {
-    "reserve": "Reserve court",
-    "pay": "Confirm payment",
-    "cancel": "Cancel reservation"
-  },
-  "columns": [
-    "id",
-    "court",
-    "date",
-    "slot",
-    "player",
-    "fee",
-    "status"
-  ],
-  "guide": [
-    "Badminton costs 100 THB/h, football 300 and basketball 150. These are sample rates.",
-    "Book 1�3 hours between 09:00 and 18:00. Overlapping reservations on the same court are blocked.",
-    "Confirm payment to mark a reservation paid, or cancel an unpaid booking to release its slot. Payment changes are simulated."
-  ],
-  "tests": [
-    "Reserve a court for two hours; an overlapping booking should fail.",
-    "Cancel an unpaid reservation and book the released slot."
-  ]
-};
-const operate=function(s,v,a,c){if(a==="reserve"){c.need(v.player,"Enter a player or team.");c.date(v.date);c.check(v.date>=c.today,"Choose today or a later date.");let start=Number(v.hour.slice(0,2)),n=c.int(v.hours,1,3);c.check(start+n<=18,"Court closes at 18:00.");c.check(!s.some(x=>x.court===v.court&&x.date===v.date&&x.status!=="Cancelled"&&start<x.end&&start+n>x.start),"This court is already reserved for part of that time.");let rate={"Badminton A":100,"Football A":300,"Basketball A":150}[v.court];s.push({id:c.id("BK"),court:v.court,date:v.date,start,end:start+n,slot:v.hour+"�"+(start+n)+":00",player:v.player,fee:rate*n,status:"Reserved"});return "Reserved ? "+rate*n+" THB due."}let x=c.record(s,v.ref);if(a==="pay"){c.check(x.status==="Reserved","Only unpaid reservations can be paid.");x.status="Paid"}else{c.check(x.status==="Reserved","Only unpaid reservations can be cancelled in this demo.");x.status="Cancelled"}return x.id+" ? "+x.status};
-function context(){let d=new Date();return {today:[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),now:d.toISOString(),id:p=>p+'-'+crypto.randomUUID().slice(0,8),need(v,m){this.check(String(v||'').trim(),m)},check(b,m){if(!b)throw Error(m)},int(v,min,max){let n=Number(v);this.check(String(v).trim()!==''&&Number.isInteger(n)&&n>=min&&n<=max,'Enter a whole number from '+min+' to '+max+'.');return n},date(v){this.check(/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+'T12:00:00Z')),'Choose a valid date.')},record(s,id){let x=s.find(x=>x.id===id);this.check(x,'Choose a record first.');return x}}}
-
-const $=id=>document.getElementById(id);
-const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const key='portfolio-v2-'+config.slug;
-let records=structuredClone(config.seed);
-try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved))records=saved}catch{}
-function act(action,values){try{const next=structuredClone(records),message=operate(next,values,action,context());localStorage.setItem(key,JSON.stringify(next));records=next;paint();notify(message);return true}catch(error){notify(error.message,true);return false}}
-let timer;function notify(text,error=false){const out=$('message');out.textContent=text;out.className=error?'error':'';clearTimeout(timer);timer=setTimeout(()=>out.textContent='',5500)}
-function options(items){return items.map(x=>'<option>'+esc(x)+'</option>').join('')}
-function bindForm(id,fn){$(id).onsubmit=e=>{e.preventDefault();fn(Object.fromEntries(new FormData(e.currentTarget)))}}
-function btn(text,action,id){return '<button type="button" data-op="'+esc(action)+'" data-ref="'+esc(id)+'">'+esc(text)+'</button>'}
-function listenRows(id,fn){$(id).onclick=e=>{const b=e.target.closest('button[data-op]');if(b)fn(b.dataset.op,b.dataset.ref)}}
-function filterRows(rows,query){const q=query.trim().toLowerCase();return rows.filter(r=>Object.values(r).join(' ').toLowerCase().includes(q))}
-
-const courts=config.fields[0][2],hours=config.fields[2][2];let court=courts[0],hour=hours[0];$('date').value=$('date').min=context().today;
-function paint(){let day=$('date').value;$('grid').innerHTML='<span></span>'+hours.map(h=>'<small>'+h+'</small>').join('')+courts.map((c,i)=>'<b>'+c+'</b>'+hours.map(h=>{let n=parseInt(h),busy=records.some(r=>r.date===day&&r.court===c&&r.status!=='Cancelled'&&r.start<=n&&n<r.end);return '<button type="button" aria-label="'+c+' '+h+'" data-c="'+i+'" data-h="'+h+'" '+(busy?'disabled':'')+' class="'+(c===court&&h===hour?'active':'')+'">'+(busy?'Taken':c===court&&h===hour?'Selected':'Free')+'</button>'}).join('')).join('');$('selection').textContent=court+' ? '+hour;$('bookings').innerHTML=filterRows(records,$('search').value).slice().reverse().map(r=>'<div class="line item"><div><b>'+esc(r.court)+' ? '+esc(r.slot)+'</b><div>'+esc(r.date)+' ? '+esc(r.player)+' ? '+esc(r.fee)+' THB ? '+esc(r.status)+'</div><small>'+esc(r.id)+'</small></div>'+(r.status==='Reserved'?'<div class="actions">'+btn('Mark paid','pay',r.id)+btn('Cancel','cancel',r.id)+'</div>':'')+'</div>').join('')||'No matching reservations.'}
-$('grid').onclick=e=>{let b=e.target.closest('button');if(b){court=courts[b.dataset.c];hour=b.dataset.h;paint()}};$('date').onchange=$('search').oninput=paint;bindForm('reserve',v=>act('reserve',{...v,court,hour,date:$('date').value}));listenRows('bookings',(a,ref)=>act(a,{ref}));paint();</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Courtline | Facility booking concept</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0b1420;color:#f4f8fb;font:16px/1.4 system-ui,sans-serif}a{color:#a1efca;text-underline-offset:4px}header,main,footer{max-width:1150px;margin:auto;padding:22px clamp(15px,4vw,45px)}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #344254;gap:16px}header strong{font-weight:850;letter-spacing:.18em}h1{margin:4px 0;font-size:clamp(2.3rem,7vw,4.2rem);line-height:1;letter-spacing:-.05em}h2{margin-top:0}.eyebrow{color:#8fe4b7;text-transform:uppercase;letter-spacing:.18em;font-size:.76rem;font-weight:800}.banner{padding:24px 0 28px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:15px}.panel{padding:18px;background:#142232;border:1px solid #304257;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 20px}.grid span{font:700 .72rem ui-monospace,monospace;text-align:center;padding:8px 3px;border-radius:4px;background:#25433e;color:#c7ffdf}.grid .busy{color:#ffd8b4;background:#4f3431}.grid .picked{outline:2px solid #b3fbff}label{display:block;margin:.7rem 0;font-weight:650}select,button{font:inherit;border-radius:6px;padding:9px 10px}select{display:block;width:100%;background:#0b1420;color:#fff;border:1px solid #526984;margin-top:4px}button{border:1px solid transparent;background:#9bf2bb;color:#122a22;font-weight:790;cursor:pointer}button.alt{background:transparent;color:#ebf7f8;border-color:#7791a7}button:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:3px solid #9cedff;outline-offset:3px}.record{border-top:1px solid #41536a;padding:13px 0}.record p{margin:.4rem 0;color:#c9d9e9}.actions{display:flex;gap:8px;flex-wrap:wrap}#notice{color:#fbcfaf;min-height:1.4em}.help,footer{color:#bbcede;font-size:.87rem}pre{white-space:pre-wrap;color:#bdf7d8}@media(max-width:760px){.layout{grid-template-columns:1fr}}
+</style></head><body><header><strong>COURTLINE</strong><a href="../project-demos.html">Portfolio ↗</a></header><main><section class="banner"><p class="eyebrow">Facility booking · Browser reconstruction</p><h1>Book a court.</h1><p>Pick a time, see the fee, and try the booking lifecycle.</p></section><div class="layout"><section class="panel"><h2>Sample schedule</h2><label>Court<select id="court"><option value="0">Badminton · Court A · 100 THB/hr</option><option value="1">Football · Pitch A · 300 THB/hr</option><option value="2">Basketball · Court A · 150 THB/hr</option></select></label><div class="grid" id="slots" aria-label="Hourly availability"></div><form id="book"><label>Starts at<select id="start"></select></label><label>Duration<select id="duration"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option></select></label><p id="price"></p><button type="submit">Reserve time</button></form><p id="notice" role="status" aria-live="polite"></p></section><section class="panel"><h2>Booking ledger</h2><div id="ledger"></div><pre id="receipt"></pre></section></div></main><footer>Sample schedule and fees. Payments and receipts are simulated; nothing is sent or charged.</footer>
+<script>
+const courts=[['Badminton / Court A',100],['Football / Pitch A',300],['Basketball / Court A',150]], slots=Array.from({length:9},(_,i)=>i+9), bookings=[];
+const by=id=>document.getElementById(id);const hour=n=>String(n).padStart(2,'0')+':00';
+by('start').innerHTML=slots.map(h=>'<option value="'+h+'">'+hour(h)+'</option>').join('');
+function selected(){const court=+by('court').value,start=+by('start').value,dur=+by('duration').value;return{court,start,end:start+dur,fee:courts[court][1]*dur};}
+const clash=(court,start,end)=>bookings.some(b=>b.court===court&&b.status!=='Cancelled'&&start<b.end&&end>b.start);
+function render(){
+ const p=selected();
+ by('price').textContent='Estimated fee: '+p.fee+' THB';
+ by('slots').innerHTML=slots.map(h=>{const busy=clash(p.court,h,h+1);return '<span class="'+(busy?'busy':'')+(h>=p.start&&h<p.end?' picked':'')+'">'+hour(h)+' '+(busy?'Booked':'Open')+'</span>';}).join('');
+ by('ledger').innerHTML=bookings.map((b,i)=>'<article class="record"><strong>#'+(i+1)+' · '+courts[b.court][0]+'</strong><p>'+hour(b.start)+'–'+hour(b.end)+' · '+b.fee+' THB · '+b.status+'</p><div class="actions">'+(b.status==='Reserved'?'<button onclick="pay('+i+')">Simulate payment</button><button class="alt" onclick="cancel('+i+')">Cancel</button>':b.status==='Paid'?'<button class="alt" onclick="receipt('+i+')">Show receipt</button>':'')+'</div></article>').join('')||'<p class="help">No bookings yet.</p>';
+}
+function reserve(){const p=selected();if(p.end>18)return 'Booking must end by 18:00.';if(clash(p.court,p.start,p.end))return 'This booking overlaps an existing reservation.';bookings.push({...p,status:'Reserved'});render();return 'Reserved. No payment has been made.'}
+function pay(i){if(bookings[i].status==='Reserved'){bookings[i].status='Paid';render();by('notice').textContent='Payment simulated; no charge made.';}}
+function cancel(i){if(bookings[i].status==='Reserved'){bookings[i].status='Cancelled';render();by('notice').textContent='Booking cancelled and time slot released.';}}
+function receipt(i){const b=bookings[i];if(b.status!=='Paid')return;by('receipt').textContent=['DEMO RECEIPT #'+(i+1),courts[b.court][0],hour(b.start)+'–'+hour(b.end),b.fee+' THB · simulated'].join('\n');}
+by('book').addEventListener('submit',e=>{e.preventDefault();by('notice').textContent=reserve();});
+['court','start','duration'].forEach(i=>by(i).addEventListener('change',render));render();
+</script></body></html>

@@ -1,119 +1,19 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sakura QC / Inspection station | Jakkapat Srimek</title><style>*{box-sizing:border-box}body{margin:0;color:var(--ink,#232525);background:var(--paper,#fafafa);font:16px/1.5 'Segoe UI',Arial,sans-serif}main{max-width:1250px;margin:auto;padding:clamp(16px,3vw,42px)}h1,h2,h3,p{margin:0 0 .65em}h1{line-height:1.02;letter-spacing:-.055em;font-size:clamp(38px,6vw,76px)}h2{font-size:1.35rem}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid currentColor;background:transparent;border-radius:6px;padding:8px 13px}button:disabled{cursor:default;opacity:.52}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e49325;outline-offset:2px}label{display:grid;gap:3px;font-size:.85rem;font-weight:600}input,select,textarea{border:1px solid #939993;background:var(--field,white);padding:8px;max-width:100%;min-width:0;border-radius:5px}fieldset{margin:0;padding:0;border:0}form{display:grid;gap:11px}.actions{display:flex;flex-wrap:wrap;gap:7px}.primary{background:var(--btn,#263a36);color:var(--onbtn,white);border-color:var(--btn,#263a36);font-weight:650}.muted,small{opacity:.8}.item{padding:11px 0;border-bottom:1px solid #89968c55}.item:last-child{border:0}.stack{display:grid;gap:8px}.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}details>summary{cursor:pointer;font-weight:650}output{display:block}#message:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;background:#192523;color:white;padding:12px 20px;border-radius:8px;box-shadow:0 4px 20px #0003;z-index:10}#message.error{background:#862e27}footer{margin-top:35px;padding-top:12px;border-top:1px solid #92998e66;font-size:.8rem}.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.48fr);gap:24px}.scroll{overflow:auto}button.active{box-shadow:inset 0 0 0 2px currentColor}ol{padding-left:20px}@media(max-width:760px){.split{grid-template-columns:1fr}.line>*{min-width:0}}
-body{--paper:#e6eaee;--ink:#192839;--btn:#235a8b}main{max-width:1450px}.qcbar{background:#192839;color:white;border-left:8px solid #f6ad45;padding:13px 20px}.qcbar h1{font-size:26px;letter-spacing:-.025em}.station{display:grid;grid-template-columns:minmax(170px,.65fr) minmax(270px,1.25fr) minmax(235px,.85fr);gap:1px;background:#b5bfc7;border:1px solid #b5bfc7;margin-top:16px}.station>section{padding:16px;background:#f9fbfc;min-width:0}.queue button{display:block;width:100%;text-align:left;margin:6px 0;border-radius:2px}.queue small{display:block}.plate{background:repeating-linear-gradient(0deg,transparent 0 17px,#394957 18px),repeating-linear-gradient(90deg,#253541 0 17px,#394957 18px);height:225px;display:grid;place-items:center}.bracket{position:relative;width:145px;height:124px;clip-path:polygon(49% 0,100% 95%,0 100%);background:radial-gradient(circle at 50% 22%,#233442 0 7px,transparent 8px),radial-gradient(circle at 20% 81%,#233442 0 8px,transparent 9px),radial-gradient(circle at 80% 80%,#233442 0 8px,transparent 9px),linear-gradient(125deg,#d8e2e3,#88989c)}.caption{font:13px monospace;background:#233442;color:white;padding:7px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.facts dt{font-weight:bold}.facts dd{margin:0}.new{background:white;margin-top:18px;padding:15px}.new form{margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));align-items:end}@media(max-width:800px){.station{grid-template-columns:1fr}.queue{max-height:170px;overflow:auto}}</style></head><body><main><header class="qcbar line"><h1>Sakura QC</h1><span>Inspection station</span></header><div class="station"><section><h2>Case queue</h2><input id="search" aria-label="Filter cases" placeholder="Case, line or lot"><div class="queue" id="queue"></div></section><section><h2 id="caseid"></h2><div class="plate" aria-hidden="true"><div class="bracket"></div></div><div class="caption">Side-mirror bracket ? illustrative schematic</div><dl class="facts" id="facts"></dl></section><section><h2>Inspector review</h2><form id="inspect"><label>Decision<select name="decision"><option>Pass</option><option>Reject</option><option>Reinspect</option></select></label><label>Evidence or corrective action<textarea required name="note" rows="4"></textarea></label><button class="primary" id="review">Record decision</button><button type="button" id="resolve">Close corrective action</button></form></section></div><details class="new"><summary>Register an inspection case</summary><form id="create"><label>Lot<input required name="lot"></label><label>Line<select name="line" id="line"></select></label><label>Machine<input required name="machine"></label><label>Sample finding<select name="finding" id="finding"></select></label><button>Add case</button></form></details><footer>Jakkapat Srimek ? Portfolio demo ? Sample data is stored in this browser.</footer></main><output id="message" aria-live="polite"></output><script>
-const config={
-  "slug": "sakura-qc",
-  "title": "Sakura QC",
-  "summary": "Review simulated defect cases and trace an inspection to a production line.",
-  "seed": [
-    {
-      "id": "QC-101",
-      "line": "Line 3",
-      "machine": "CNC-03",
-      "lot": "DEMO-A",
-      "finding": "Burr",
-      "confidence": "0.86",
-      "status": "Pending"
-    },
-    {
-      "id": "QC-102",
-      "line": "Line 1",
-      "machine": "CNC-01",
-      "lot": "DEMO-B",
-      "finding": "Scratch",
-      "confidence": "0.64",
-      "status": "Pending"
-    }
-  ],
-  "fields": [
-    [
-      "lot",
-      "Lot identifier",
-      "text"
-    ],
-    [
-      "line",
-      "Production line",
-      [
-        "Line 1",
-        "Line 2",
-        "Line 3"
-      ]
-    ],
-    [
-      "machine",
-      "Machine identifier",
-      "text"
-    ],
-    [
-      "finding",
-      "Sample finding",
-      [
-        "Burr",
-        "Scratch",
-        "No visible defect"
-      ]
-    ],
-    [
-      "ref",
-      "Inspection case",
-      "records"
-    ],
-    [
-      "decision",
-      "Inspector decision",
-      [
-        "Pass",
-        "Reject",
-        "Reinspect"
-      ]
-    ],
-    [
-      "note",
-      "Inspection evidence or corrective action",
-      "text"
-    ]
-  ],
-  "actions": {
-    "new": "Add sample inspection",
-    "review": "Record expert decision",
-    "resolve": "Close corrective action"
-  },
-  "columns": [
-    "id",
-    "lot",
-    "line",
-    "machine",
-    "finding",
-    "confidence",
-    "status",
-    "note",
-    "action"
-  ],
-  "guide": [
-    "The original project used YOLO and Sakura AI on side-mirror brackets. This reconstruction uses labelled fixtures; it does not call a model.",
-    "Select a case and record evidence for Pass, Reject or Reinspect. A reinspection can be reviewed again.",
-    "For a rejected part, record the corrective action against its lot, line and machine. Filter the register by line or lot to trace related cases."
-  ],
-  "tests": [
-    "Reject QC-101 with an evidence note, then record a corrective action.",
-    "A final pass cannot be changed with a second review."
-  ]
-};
-const operate=function(s,v,a,c){if(a==="new"){c.need(v.lot,"Enter the production lot.");c.need(v.machine,"Enter the machine ID.");s.push({id:c.id("QC"),lot:v.lot,line:v.line,machine:v.machine,finding:v.finding,confidence:"�",status:"Pending"});return "Case queued for expert review."}let x=c.record(s,v.ref);c.need(v.note,"Describe your evidence or corrective action.");if(a==="review"){c.check(["Pending","Reinspect"].includes(x.status),"This review is already final.");x.status=v.decision;x.note=v.note}else{c.check(x.status==="Reject"&&!x.action,"Select a rejected case with an open corrective action.");x.action=v.note}return "Inspection record updated."};
-function context(){let d=new Date();return {today:[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),now:d.toISOString(),id:p=>p+'-'+crypto.randomUUID().slice(0,8),need(v,m){this.check(String(v||'').trim(),m)},check(b,m){if(!b)throw Error(m)},int(v,min,max){let n=Number(v);this.check(String(v).trim()!==''&&Number.isInteger(n)&&n>=min&&n<=max,'Enter a whole number from '+min+' to '+max+'.');return n},date(v){this.check(/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+'T12:00:00Z')),'Choose a valid date.')},record(s,id){let x=s.find(x=>x.id===id);this.check(x,'Choose a record first.');return x}}}
-
-const $=id=>document.getElementById(id);
-const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const key='portfolio-v2-'+config.slug;
-let records=structuredClone(config.seed);
-try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved))records=saved}catch{}
-function act(action,values){try{const next=structuredClone(records),message=operate(next,values,action,context());localStorage.setItem(key,JSON.stringify(next));records=next;paint();notify(message);return true}catch(error){notify(error.message,true);return false}}
-let timer;function notify(text,error=false){const out=$('message');out.textContent=text;out.className=error?'error':'';clearTimeout(timer);timer=setTimeout(()=>out.textContent='',5500)}
-function options(items){return items.map(x=>'<option>'+esc(x)+'</option>').join('')}
-function bindForm(id,fn){$(id).onsubmit=e=>{e.preventDefault();fn(Object.fromEntries(new FormData(e.currentTarget)))}}
-function btn(text,action,id){return '<button type="button" data-op="'+esc(action)+'" data-ref="'+esc(id)+'">'+esc(text)+'</button>'}
-function listenRows(id,fn){$(id).onclick=e=>{const b=e.target.closest('button[data-op]');if(b)fn(b.dataset.op,b.dataset.ref)}}
-function filterRows(rows,query){const q=query.trim().toLowerCase();return rows.filter(r=>Object.values(r).join(' ').toLowerCase().includes(q))}
-
-let current=records[0]?.id;$('line').innerHTML=options(config.fields[1][2]);$('finding').innerHTML=options(config.fields[3][2]);function paint(){let r=records.find(x=>x.id===current);$('queue').innerHTML=filterRows(records,$('search').value).map(x=>'<button class="'+(x.id===current?'active':'')+'" data-op="select" data-ref="'+esc(x.id)+'">'+esc(x.id)+'<small>'+esc(x.finding)+' ? '+esc(x.status)+'</small></button>').join('')||'No matching cases.';$('caseid').textContent=r?.id||'Select a case';$('facts').innerHTML=r?['lot','line','machine','finding','confidence','status','note','action'].map(k=>'<dt>'+k+'</dt><dd>'+esc(r[k]??'�')+'</dd>').join(''):'';$('review').disabled=!r||!['Pending','Reinspect'].includes(r.status);$('resolve').disabled=!r||r.status!=='Reject'||!!r.action}
-listenRows('queue',(a,id)=>{current=id;$('inspect').reset();paint()});bindForm('inspect',v=>act('review',{...v,ref:current}));$('resolve').onclick=()=>act('resolve',{ref:current,note:$('inspect').elements.note.value});bindForm('create',v=>{if(act('new',v)){current=records.at(-1).id;$('search').value='';paint()}});$('search').oninput=paint;paint();</script></body></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sakura QC | Inspection review</title>
+<style>
+:root{color-scheme:light;--ink:#152c28;--mut:#516964;--line:#dce7e1;--green:#064e3b;--mist:#f0f5f1}*{box-sizing:border-box}body{margin:0;background:var(--mist);font:15px system-ui;color:var(--ink)}header{background:#102c26;color:white;padding:20px max(5vw,16px);display:flex;justify-content:space-between;gap:16px;align-items:center}header a{color:#b9f1d8}.wordmark{font-size:20px;font-weight:750}small,.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:750}.eyebrow{color:#247357}main{max-width:1340px;margin:auto;padding:32px max(3vw,16px)}h1{font-size:clamp(32px,5vw,57px);margin:6px 0;letter-spacing:-.055em}p{line-height:1.6;color:var(--mut)}.intro{max-width:720px}.metrics{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.metrics span{border:1px solid var(--line);background:white;padding:9px 12px;border-radius:6px}.grid{display:grid;grid-template-columns:minmax(200px,.9fr) minmax(300px,1.7fr) minmax(200px,.85fr);gap:15px;align-items:start}.panel{background:white;border:1px solid var(--line);padding:16px;border-radius:11px;min-width:0}h2{font-size:19px;margin:0 0 14px}.queue button{display:block;text-align:left;width:100%;background:white;border:1px solid var(--line);border-radius:7px;padding:11px;margin:7px 0;color:var(--ink)}.queue button[aria-pressed=true]{background:#e2f4eb;border-color:#217458}.queue b,.queue span{display:block}.queue span{margin-top:4px;color:var(--mut)}button,select{font:inherit;cursor:pointer}.flag{display:inline-block;border-radius:100px;background:#ffefda;color:#773b02;padding:5px 9px;font-weight:700;font-size:12px}.preview{margin:12px 0;background:#172e29;border-radius:8px;overflow:hidden}.preview svg{display:block;width:100%;height:auto}.detail{display:grid;gap:10px;margin:0}.detail div{border-bottom:1px solid var(--line);padding:0 0 10px}.detail dt{color:var(--mut);font-size:13px}.detail dd{font-weight:700;margin:3px 0 0}.action{padding:9px 12px;border:1px solid var(--green);border-radius:6px;color:white;background:var(--green);margin:4px 4px 4px 0}.action.secondary{background:white;color:var(--green)}.out{min-height:3em;font-size:14px;margin-bottom:0}small{color:var(--mut)}.banner{font-size:11px;letter-spacing:.08em;background:#295541;padding:5px 8px;border-radius:3px;color:white}.title{display:flex;align-items:center;justify-content:space-between;gap:8px}footer{margin-top:22px;color:var(--mut);font-size:13px}@media(max-width:999px){.grid{grid-template-columns:1fr 2fr}.trace{grid-column:1/-1}}@media(max-width:630px){.grid{grid-template-columns:1fr}.trace{grid-column:auto}.queue-list{display:grid;grid-template-columns:1fr 1fr;gap:5px}.queue button{margin:0}.title{align-items:start}header{flex-wrap:wrap}}
+</style>
+<header><span class="wordmark">✿ Sakura QC</span><span class="banner">SAMPLE WORKSPACE</span><a href="../project-demos.html">Portfolio ↗</a></header>
+<main><div class="eyebrow">Quality operations / Side-mirror bracket</div><h1>Inspection review</h1><p class="intro">Review a simulated detector flag, inspect annotated evidence, and record a human disposition. The detector indicates where to look; it does not decide whether a part passes.</p><div class="metrics"><span><b id="pending">3</b> awaiting review</span><span><b id="reviewed">0</b> decisions recorded</span></div>
+<div class="grid"><section class="panel queue"><h2>Review queue</h2><div id="queue" class="queue-list"></div></section><section class="panel"><div class="title"><h2 id="caseTitle"></h2><div id="state" class="flag"></div></div>
+<div class="preview"><svg role="img" aria-labelledby="visualTitle" viewBox="0 0 480 270"><title id="visualTitle">Illustrated side-mirror bracket with detector annotation</title><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#2b4d43" fill="none"/></pattern><linearGradient id="metal"><stop stop-color="#d6e1da"/><stop offset="1" stop-color="#7d9990"/></linearGradient></defs><path fill="url(#grid)" d="M0 0H480V270H0Z"/><path d="M95 90Q95 72 111 67L333 48Q350 46 351 67L353 101 403 143 396 195 332 218 136 205 91 160Z" fill="url(#metal)" stroke="#dbece1" stroke-width="2"/><path d="M112 89L327 66 330 111 377 151 372 176 325 195 145 184 112 151Z" fill="none" stroke="#638178" stroke-width="4"/><circle cx="145" cy="123" r="23" fill="#29463d"/><circle cx="305" cy="104" r="17" fill="#29463d"/><circle cx="329" cy="168" r="17" fill="#29463d"/><rect id="mark" fill="#ffbf6240" stroke="#ffbf62" stroke-width="3" stroke-dasharray="7 4"/><text id="svgLabel" x="19" y="246" fill="#f3fffa" font-size="14" font-family="monospace"></text></svg></div>
+<small>Detector evidence · sample</small><p id="evidence"></p><button class="action" data-choice="Reject">Reject</button><button class="action secondary" data-choice="Pass">Pass</button><button class="action secondary" data-choice="Investigate">Investigate</button><p class="out" id="log" role="status"></p></section>
+<aside class="panel trace"><h2>Production trace</h2><dl class="detail" id="trace"></dl></aside></div><footer>Portfolio reconstruction. Illustrations and readings are synthetic; no production system is connected.</footer></main>
+<script>
+const rows=[
+ {id:'BR-2401',defect:'Edge burr',confidence:94,line:'Line 3',machine:'CNC-03',tool:'T-04',lot:'B-07',coords:[87,72,39,43],e:'An irregular protrusion is visible along the outer rim. Compare the edge against the approved reference before rejecting.'},
+ {id:'BR-2402',defect:'Surface scratch',confidence:87,line:'Line 1',machine:'CNC-01',tool:'T-07',lot:'B-08',coords:[217,151,67,30],e:'The marked surface contains a narrow linear feature. Confirm whether it is a scratch or reflected light.'},
+ {id:'BR-2403',defect:'Hole edge anomaly',confidence:72,line:'Line 3',machine:'CNC-03',tool:'T-02',lot:'B-08',coords:[284,81,43,43],e:'The detector flagged a hole edge that may require a dimensional check. Use Investigate if the image is inconclusive.'}];
+let selected=0;const decisions={};const e=id=>document.getElementById(id);
+function render(){const r=rows[selected];e('queue').replaceChildren(...rows.map((x,i)=>{const b=document.createElement('button');b.setAttribute('aria-pressed',i===selected);const label=document.createElement('b');label.textContent=x.id;const sub=document.createElement('span');sub.textContent=decisions[x.id]||x.defect;b.append(label,sub);b.onclick=()=>{selected=i;render();e('queue').children[i].focus()};return b}));e('caseTitle').textContent=r.id;e('state').textContent=decisions[r.id]||'Awaiting review';e('evidence').textContent=r.e;e('svgLabel').textContent=r.defect+' · '+r.confidence+'% model confidence';['x','y','width','height'].forEach((k,i)=>e('mark').setAttribute(k,r.coords[i]));e('trace').replaceChildren(...Object.entries({Lot:r.lot,Line:r.line,Machine:r.machine,Tool:r.tool,'Review history':decisions[r.id]?'Human review: '+decisions[r.id]:'No human decision yet'}).map(([k,v])=>{const group=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;group.append(dt,dd);return group}));e('pending').textContent=rows.length-Object.keys(decisions).length;e('reviewed').textContent=Object.keys(decisions).length;e('log').textContent=decisions[r.id]?'Decision for '+r.id+': '+decisions[r.id]+'.':'Select a disposition to update the review history.';}
+document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{decisions[rows[selected].id]=b.dataset.choice;render()});render();
+</script></html>

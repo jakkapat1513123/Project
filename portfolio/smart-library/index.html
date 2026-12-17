@@ -1,85 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Lending Room | Jakkapat Srimek</title><style>*{box-sizing:border-box}body{margin:0;color:var(--ink,#232525);background:var(--paper,#fafafa);font:16px/1.5 'Segoe UI',Arial,sans-serif}main{max-width:1250px;margin:auto;padding:clamp(16px,3vw,42px)}h1,h2,h3,p{margin:0 0 .65em}h1{line-height:1.02;letter-spacing:-.055em;font-size:clamp(38px,6vw,76px)}h2{font-size:1.35rem}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid currentColor;background:transparent;border-radius:6px;padding:8px 13px}button:disabled{cursor:default;opacity:.52}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e49325;outline-offset:2px}label{display:grid;gap:3px;font-size:.85rem;font-weight:600}input,select,textarea{border:1px solid #939993;background:var(--field,white);padding:8px;max-width:100%;min-width:0;border-radius:5px}fieldset{margin:0;padding:0;border:0}form{display:grid;gap:11px}.actions{display:flex;flex-wrap:wrap;gap:7px}.primary{background:var(--btn,#263a36);color:var(--onbtn,white);border-color:var(--btn,#263a36);font-weight:650}.muted,small{opacity:.8}.item{padding:11px 0;border-bottom:1px solid #89968c55}.item:last-child{border:0}.stack{display:grid;gap:8px}.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}details>summary{cursor:pointer;font-weight:650}output{display:block}#message:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;background:#192523;color:white;padding:12px 20px;border-radius:8px;box-shadow:0 4px 20px #0003;z-index:10}#message.error{background:#862e27}footer{margin-top:35px;padding-top:12px;border-top:1px solid #92998e66;font-size:.8rem}.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.48fr);gap:24px}.scroll{overflow:auto}button.active{box-shadow:inset 0 0 0 2px currentColor}ol{padding-left:20px}@media(max-width:760px){.split{grid-template-columns:1fr}.line>*{min-width:0}}
-body{--ink:#30291f;--paper:#f4efe4;--btn:#603d2f}main{max-width:1060px}.library{border-block:3px double #776e5c;text-align:center;padding:25px 0;margin-bottom:24px}.library h1,.books h3,.ticket h2{font-family:Georgia,serif;font-weight:normal}.library h1{letter-spacing:-.04em}.books{margin-top:14px}.book{display:grid;grid-template-columns:17px 1fr auto;gap:13px;width:100%;text-align:left;border:0;border-bottom:1px solid #bfb49e;border-radius:0;padding:15px 2px;align-items:center}.book i{height:49px;border-radius:3px;background:repeating-linear-gradient(to bottom,#805344 0 9px,#b59769 10px 12px,#805344 13px 23px)}.book:nth-child(even) i{filter:hue-rotate(90deg)}.book h3{font-size:22px;margin:0}.ticket{background:#fffaf0;border:1px solid #a99c84;padding:22px;box-shadow:4px 5px 0 #d2c8b5;align-self:start}.ticket h2{border-bottom:1px dashed #ae9a7e;padding-bottom:12px}.history{font-family:Georgia;margin-top:15px}.entry{margin-top:18px;border-top:1px solid #ac9b81;padding-top:10px}</style></head><body><main><header class="library"><h1>The Lending Room</h1><span>Library catalogue & circulation</span></header><div class="split"><section><label>Search the catalogue<input id="search" type="search" placeholder="Book title, copy ID or borrower"></label><div id="books" class="books"></div><details class="entry"><summary>Catalogue a new copy</summary><form id="addBook"><label>Book title<input name="title" required></label><button>Add book</button></form></details></section><aside class="ticket"><h2>Circulation slip</h2><div id="copy"></div><form id="loan"><label>Borrower alias<input name="member"></label><label>Loan period (days)<input type="number" name="days" min="1" max="30" value="7" required></label><div class="actions"><button id="lend" class="primary">Check out</button><button type="button" id="renew">Renew</button><button type="button" id="back">Return</button></div></form><div id="history" class="history"></div></aside></div><footer>Jakkapat Srimek ? Portfolio demo ? Sample data is stored in this browser.</footer></main><output id="message" aria-live="polite"></output><script>
-const config={
-  "slug": "smart-library",
-  "title": "Smart Library Circulation",
-  "summary": "Manage a sample catalogue, loans, due dates and return history.",
-  "seed": [
-    {
-      "id": "B-01",
-      "title": "Introduction to Computing",
-      "status": "Available",
-      "history": ""
-    },
-    {
-      "id": "B-02",
-      "title": "Embedded Systems Lab",
-      "status": "Available",
-      "history": ""
-    }
-  ],
-  "fields": [
-    [
-      "title",
-      "Book title",
-      "text"
-    ],
-    [
-      "ref",
-      "Catalogue item",
-      "records"
-    ],
-    [
-      "member",
-      "Member alias",
-      "text"
-    ],
-    [
-      "days",
-      "Loan period (days)",
-      "number",
-      7
-    ]
-  ],
-  "actions": {
-    "add": "Catalogue book",
-    "lend": "Check out",
-    "renew": "Renew once",
-    "back": "Return book"
-  },
-  "columns": [
-    "id",
-    "title",
-    "status",
-    "member",
-    "due",
-    "history"
-  ],
-  "guide": [
-    "The original hackathon contribution involved ESP32 wiring, programming and Wokwi testing. This browser reconstruction explores the circulation workflow separately.",
-    "Choose a copy, enter a sample member alias and set a loan period (1�30 days). Each copy can have one active loan.",
-    "Renew once or return a copy. Returns retain the alias, return date and prior due date in the history column."
-  ],
-  "tests": [
-    "Borrow B-01 twice; the second checkout should be rejected.",
-    "Renew once, return, and verify that the copy is available again."
-  ]
-};
-const operate=function(s,v,a,c){if(a==="add"){c.need(v.title,"Enter a book title.");s.push({id:c.id("B"),title:v.title,status:"Available",history:""});return "Catalogue item added."}let x=c.record(s,v.ref),after=(date,n)=>{let d=new Date(date+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};if(a==="lend"){c.check(x.status==="Available","This copy is on loan.");c.need(v.member,"Enter a member alias.");x.due=after(c.today,c.int(v.days,1,30));x.member=v.member;x.renewed=false;x.status="On loan"}else if(a==="renew"){c.check(x.status==="On loan"&&!x.renewed,"Select a loan that has not been renewed.");x.due=after(x.due,c.int(v.days,1,30));x.renewed=true}else{c.check(x.status==="On loan","Only a loaned copy can be returned.");x.history+=(x.history?" | ":"")+x.member+" returned "+c.today+" (due "+x.due+")";x.member="";x.due="";x.status="Available"}return x.title+" ? "+x.status};
-function context(){let d=new Date();return {today:[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),now:d.toISOString(),id:p=>p+'-'+crypto.randomUUID().slice(0,8),need(v,m){this.check(String(v||'').trim(),m)},check(b,m){if(!b)throw Error(m)},int(v,min,max){let n=Number(v);this.check(String(v).trim()!==''&&Number.isInteger(n)&&n>=min&&n<=max,'Enter a whole number from '+min+' to '+max+'.');return n},date(v){this.check(/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+'T12:00:00Z')),'Choose a valid date.')},record(s,id){let x=s.find(x=>x.id===id);this.check(x,'Choose a record first.');return x}}}
-
-const $=id=>document.getElementById(id);
-const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const key='portfolio-v2-'+config.slug;
-let records=structuredClone(config.seed);
-try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved))records=saved}catch{}
-function act(action,values){try{const next=structuredClone(records),message=operate(next,values,action,context());localStorage.setItem(key,JSON.stringify(next));records=next;paint();notify(message);return true}catch(error){notify(error.message,true);return false}}
-let timer;function notify(text,error=false){const out=$('message');out.textContent=text;out.className=error?'error':'';clearTimeout(timer);timer=setTimeout(()=>out.textContent='',5500)}
-function options(items){return items.map(x=>'<option>'+esc(x)+'</option>').join('')}
-function bindForm(id,fn){$(id).onsubmit=e=>{e.preventDefault();fn(Object.fromEntries(new FormData(e.currentTarget)))}}
-function btn(text,action,id){return '<button type="button" data-op="'+esc(action)+'" data-ref="'+esc(id)+'">'+esc(text)+'</button>'}
-function listenRows(id,fn){$(id).onclick=e=>{const b=e.target.closest('button[data-op]');if(b)fn(b.dataset.op,b.dataset.ref)}}
-function filterRows(rows,query){const q=query.trim().toLowerCase();return rows.filter(r=>Object.values(r).join(' ').toLowerCase().includes(q))}
-
-let current=records[0]?.id;function paint(){let copy=records.find(r=>r.id===current);$('books').innerHTML=filterRows(records,$('search').value).map(r=>'<button class="book '+(current===r.id?'active':'')+'" data-op="select" data-ref="'+esc(r.id)+'"><i aria-hidden="true"></i><span><strong>'+esc(r.title)+'</strong><br><small>'+esc(r.id)+'</small></span><small>'+esc(r.status)+'</small></button>').join('')||'No matching copies.';$('copy').innerHTML=copy?'<h3>'+esc(copy.title)+'</h3><p>'+esc(copy.status)+(copy.member?' ? '+esc(copy.member)+' ? Due '+esc(copy.due):'')+'</p>':'Choose a copy.';$('lend').disabled=copy?.status!=='Available';$('renew').disabled=copy?.status!=='On loan'||copy.renewed;$('back').disabled=copy?.status!=='On loan';$('history').textContent=copy?.history||''}
-listenRows('books',(a,id)=>{current=id;paint()});$('search').oninput=paint;bindForm('loan',v=>act('lend',{...v,ref:current}));$('renew').onclick=()=>act('renew',{ref:current,days:$('loan').elements.days.value});$('back').onclick=()=>act('back',{ref:current});bindForm('addBook',v=>{if(act('add',v)){current=records.at(-1).id;$('search').value='';paint()}});paint();</script></body></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Reading Room · Smart Library</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3e8;color:#203b33;font:1rem/1.52 system-ui,sans-serif}main,nav,footer{max-width:1180px;margin:auto;padding:1rem clamp(1rem,4vw,3rem)}nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}a{color:#185949}header{background:#163c33;color:#fdf7e9;padding:clamp(1.5rem,4vw,3.6rem);border-radius:3px;display:grid;grid-template-columns:2fr 1fr;gap:1rem;align-items:end}h1,h2,h3{font-family:Georgia,serif;font-weight:normal}h1{font-size:clamp(2.8rem,8vw,5.8rem);line-height:.95;margin:.5rem 0 1rem;letter-spacing:-.055em}p{margin:.5rem 0}small,.eyebrow{font-size:.78rem;letter-spacing:.1em}.ribbon{border-left:1px solid #8caa9b;padding:1rem}.main-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);gap:2rem;margin-top:2rem}h2{font-size:2rem;margin:0 0 .7rem}.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1rem}input,select,button{font:inherit;padding:.65rem .8rem;border:1px solid #8c9c91;border-radius:3px}input{max-width:100%;flex:1;background:#fffefa}button{background:#fdf9ed;color:#183d32;cursor:pointer}button:hover{background:#e5eee6}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #b26528;outline-offset:3px}.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:.85rem}.book{background:#fffdf7;border:1px solid #d8d1bd;padding:.8rem;display:flex;flex-direction:column;gap:.45rem}.cover{height:106px;background:var(--cover);color:#fffdf4;display:grid;place-content:center;font:2rem Georgia;letter-spacing:.12em;border-left:7px double #ffffff66}.book h3{font-size:1.2rem;margin:0}.book button{margin-top:auto}.desk{background:#efe9d9;border-top:4px solid #a96a37;padding:1.2rem}.loan{padding:.85rem 0;border-bottom:1px solid #cfc5aa}.loan p{margin:.25rem 0}.subtle{color:#4b6358}.hint{min-height:1.5em;color:#185949;margin-top:1rem}@media(max-width:740px){header,.main-grid{grid-template-columns:1fr}.ribbon{padding:0 0 0 .8rem}}
+</style><nav><a href="../project-demos.html">← Project portfolio</a><span class="eyebrow">CIRCULATION LAB / SAMPLE DATA</span></nav><main><header><section><small>SMART LIBRARY · INTERACTIVE RECONSTRUCTION</small><h1>The Reading<br>Room</h1><p>Find something to read, then manage it at the circulation desk.</p></section><div class="ribbon"><strong id="counts"></strong><p>Loans are due 14 days after checkout.</p></div></header><div class="main-grid"><section><h2>Browse the catalogue</h2><div class="toolbar"><input id="query" type="search" aria-label="Search books" placeholder="Search title or topic"><select id="filter" aria-label="Availability filter"><option value="all">All titles</option><option value="available">Available now</option></select></div><div class="shelf" id="catalogue"></div></section><aside class="desk"><h2>Circulation desk</h2><p class="subtle">Your active checkouts</p><div id="loans"></div><p id="result" class="hint" role="status"></p></aside></div></main><footer>This browser demo illustrates circulation using sample titles and local browser storage. It is not connected to the ESP32/Wokwi prototype.</footer><script>
+const books=[['Practical Electronics','Hardware','PE','#355849'],['Database Design','Computing','DB','#665133'],['Field Notes in Ecology','Science','FN','#413e5b'],['A Guide to Algorithms','Computing','AG','#764338'],['The Urban Atlas','Design','UA','#355264'],['The Book of Type','Design','BT','#563b49']];
+const key='library-reading-room-v2';let loans={};try{loans=JSON.parse(localStorage.getItem(key))||{}}catch{}const e=id=>document.getElementById(id);
+const dueLabel=value=>new Intl.DateTimeFormat('en',{year:'numeric',month:'short',day:'numeric'}).format(value);
+function draw(){
+const q=e('query').value.trim().toLowerCase(), active=Object.keys(loans), available=e('filter').value==='available';
+e('counts').textContent=books.length+' titles · '+active.length+' on loan';
+e('catalogue').innerHTML=books.map(([title,topic,code,color],i)=>({title,topic,code,color,i})).filter(b=>(b.title+' '+b.topic).toLowerCase().includes(q)&&(!available||!loans[b.i])).map(({title,topic,code,color,i})=>'<article class="book"><div class="cover" style="--cover:'+color+'" aria-hidden="true">'+code+'</div><small>'+topic+'</small><h3>'+title+'</h3><button data-borrow="'+i+'" '+(loans[i]?'disabled':'')+'>'+(loans[i]?'On loan':'Check out')+'</button></article>').join('')||'<p>No titles match these filters.</p>';
+e('loans').innerHTML=active.map(i=>'<article class="loan"><strong>'+books[i][0]+'</strong><p>Due '+dueLabel(loans[i])+'</p><button data-return="'+i+'">Return book</button></article>').join('')||'<p>No active loans. Check out a title to begin.</p>';
+}
+function persist(){try{localStorage.setItem(key,JSON.stringify(loans))}catch{}}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const {borrow,return:back}=b.dataset;if(borrow!==undefined&&!loans[borrow]){const due=new Date();due.setDate(due.getDate()+14);loans[borrow]=+due;persist();draw();e('result').textContent=books[borrow][0]+' checked out. Due '+dueLabel(+due)+'.';e('loans').querySelector('[data-return="'+borrow+'"]')?.focus()}if(back!==undefined&&loans[back]){delete loans[back];persist();draw();e('result').textContent=books[back][0]+' returned and available again.';e('catalogue').querySelector('[data-borrow="'+back+'"]')?.focus()}});
+e('query').addEventListener('input',draw);e('filter').addEventListener('change',draw);draw();
+</script></html>
